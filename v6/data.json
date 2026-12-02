@@ -112,7 +112,7 @@
       "The original workbook row counts and exclusions describe the base conversion only. They do not include the separately disclosed synthetic button-click rows.",
       "Example V6 scores are recomputed from the combined sample activity and mock page setup. They are not validated production scores. No contact-intent tags, staff/test flags or anonymous tracking IDs are added.",
       "V6 adds mock Event.ip values on all 1034 existing sample events, using only documentation-reserved addresses. The full period has 60 distinct anonymous-activity IPs; 3 also appear on identified activity. These are invented network-source assignments, not actual collected IPs or anonymous identities.",
-      "Anonymous visitor estimates count distinct anonymous-activity IPs within the selected scope. They are not exact people or page-view counts, and cannot be added to identified contact counts because the groups can overlap. No total visitor count, visitor split or individual anonymous scores are inferred.",
+      "Anonymous visitor estimates count distinct anonymous-activity IPs within the selected scope. Estimated visitor totals add identified contacts and anonymous IP estimates; estimated splits divide those components by the same total. All values are calculated from the JSON, not entered as display constants. These are not deduplicated people or page-view counts. No individual anonymous scores are inferred.",
       "Actions per anonymous IP is an illustrative ratio of anonymous actions to distinct anonymous IPs, not average actions per person. Anonymous activity stays aggregate; no persistent browser/device IDs or per-person anonymous histories are implemented."
     ],
     "syntheticActivity": {
@@ -135,7 +135,13 @@
       "distinctAnonymousIps": 60,
       "distinctIdentifiedIps": 93,
       "sharedIpCount": 3,
-      "rule": "Count distinct nonempty IP values on anonymous activity within the selected date/page scope. Do not subtract identified IPs or assign identities. Anonymous IP estimates and identified contact counts are not additive because they can overlap.",
+      "rule": "Count distinct nonempty IP values on anonymous activity within the selected date/page scope. Do not subtract identified IPs or assign identities. These are not additive as deduplicated people. The illustrative total sums identified contacts and anonymous IP estimates, with possible overlap.",
+      "estimatedTotal": {
+        "enabled": true,
+        "calculation": "Identified contacts with activity plus distinct IPs on anonymous activity within the selected date/page scope.",
+        "deduplicated": false,
+        "reason": "Jesse requested a complete demo with totals and splits calculated from fields GoDocent collects, explicitly labeled as estimates. Production double-counting rules need client agreement."
+      },
       "limitations": "IP values estimate network sources, not exact people. Shared networks can combine people, changing IPs can split one person, and identified activity can share an anonymous IP. The sample has no page-view events, so these are not page-view counts. Browser/device IDs are not implemented.",
       "reason": "Jesse authorized explicitly mocked IP values and anonymous visitor estimates after Chris confirmed that existing Event.ip data could support approximation. The workbook did not supply IPs.",
       "generator": "dashboard/create-v6-sample-data.mjs"
