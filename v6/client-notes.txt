@@ -4,16 +4,26 @@ Workday is the example client shown in this GoDocent dashboard demo. This is sam
 
 What the demo uses
 Source workbook: GoDocent_200_Attendees_With_Anonymous.xlsx.
-992 supported activity rows, 95 identified people with activity and 21 pages.
-621 identified events and 371 anonymous events. Anonymous events are actions, not a count of people.
-992 of 1378 source activity rows included. 386 unsupported rows excluded.
+1,034 supported sample activity rows, 95 identified people with activity and 21 pages.
+642 identified events and 392 anonymous events. Anonymous events are actions, not a count of people.
+992 of 1378 source activity rows included. 386 unsupported rows excluded. Added mock clicks are separate from those workbook rows.
+42 mock button-click events added: 21 identified and 21 anonymous. Base workbook activity: 992 rows. Combined demo total: 1034 rows.
+Every added click has a mock-click- event ID and a button title ending in “(sample)”. Its attendee/page assignment, date, button name, type and destination are synthetic. Dates use the existing sample period with day precision only. No time of day is invented.
+These sample clicks contribute to all activity totals, page rankings, attendee recaps, CSV rows and calculated example scores. They are not actual attendee behavior or evidence of a demo/contact request.
 The 386 "Image Viewed" rows in this source are excluded because they cannot be mapped to a collected GoDocent event. They have not been converted into page views or swipes.
 Workbook engagement tiers and totals are not imported. Metrics are recalculated from the supported activity rows. Video watch duration, company, job title and LinkedIn are not included.
-Dates have day precision only. No time of day, timezone, page URL, button-click record or real video identity has been added to the source activity.
+Dates have day precision only. No time of day, timezone, real page URL or real video identity has been added to the source activity. Mock button-click events are explicitly described above.
+
+Complete sample and mock-data disclosure
+The client-supplied workbook is itself sample data, not real Workday attendance. Its page titles, activity dates, saves, shares and video-play rows demonstrate supported fields. They do not establish real event behavior.
+Names, email addresses and phone numbers are placeholders. Local page/person/event IDs are adapter join keys, not original database IDs or anonymous visitor identities.
+Available page buttons and video media are mock configuration. Button labels/types/destinations, content counts, video IDs/providers and their event assignments were not supplied by the workbook. Example resource destinations are placeholders, not real resources.
+Scores, tiers, percentages, rankings and summaries are calculated from these sample/mock inputs. They are illustrative outputs, not independently verified lead qualifications. Discussion questions and report copy are fixed JavaScript templates, not recorded interests or AI-generated conclusions.
+Report tokens, report links, the publication identifier and fixed report period are demo configuration. Page links, contact requests, bookings, company, job title, LinkedIn, watch durations, anonymous visitor IDs and visitor counts have not been invented.
 
 Visitor metrics that are unavailable
 The current sample JSON does not provide anonymous visitor identities, IP values or reliable anonymous visitor counts. Its unique anonymous visitors, total visitors, visitor split, per-anonymous-visitor averages and individual anonymous scores remain unavailable.
-Anonymous page views can be counted as visits, while shares, video plays and button clicks are actions. Neither is a count of distinct people. Do not add anonymous actions to an identified-person count and label the result total visitors.
+Anonymous page-view events can be counted as page views, while shares, video plays and button clicks are actions. Neither is a count of distinct people or sessions. Do not add anonymous actions to an identified-person count and label the result total visitors.
 GoDocent already stores IP addresses in backend events. An estimated unique visitor count may be possible from populated database records, but its definition, shared-network limitations and people who visit before logging in still need review. Deferring new anonymous IDs does not mean all visitor estimates are impossible.
 Available anonymous event totals and pages explored are shown. N/A is not zero and does not mean no anonymous activity occurred.
 
@@ -21,13 +31,21 @@ Example scoring and mock page setup
 Example V6 scores are calculated in JavaScript from the sample activity and clearly disclosed mock page buttons, videos and video identity. These mock values use fields already stored by GoDocent, but were not supplied by the Workday workbook. They are not validated production lead scores.
 Distinct videos count once per identified attendee and page. Saved products are the only classified direct asks in this demo. No contact-intent tag or confirmed demo booking is invented.
 Historical page configuration, contact-button classification, staff/test exclusions and user-started video validation still need production decisions. Existing production timestamps should be used for click debounce; this workbook supplies only dates.
-No new activity rows or artificial event times were added.
+42 additional sample click rows were added with explicit provenance. No artificial event times were added.
 
 Mock input fields and existing database fields
 pages[].buttons -> Pin.buttons: Mock available content buttons for the scoring example.
 pages[].media -> Pin.media: Mock available videos for the scoring example.
 interactions[].videoId -> Event.data.video_id: Assign sample video identity to each existing sample play; the workbook has no video IDs.
 interactions[].videoType -> Event.data.video_type: Sample video provider paired with the mock page configuration.
+interactions[id starts with mock-click-].id -> Event._id: Synthetic event join keys beginning mock-click-, not real database IDs.
+interactions[id starts with mock-click-].occurredAt -> Event.date: Illustrative click dates reuse source day precision within the report period; no click time was supplied.
+interactions[id starts with mock-click-].type -> Event.type: Synthetic pin_action activity demonstrating the collected button-click event type.
+interactions[id starts with mock-click-].pageId -> Event.data.pin: Synthetic click-to-page assignments using existing sample pages.
+interactions[id starts with mock-click-].prospectId -> Event.data.user resolved to User: Synthetic click-to-attendee assignments using existing placeholder attendees; null remains aggregate anonymous activity.
+interactions[id starts with mock-click-].button.title -> Event.data.button_title: Illustrative clicked labels matching the mock page inventory, each marked (sample).
+interactions[id starts with mock-click-].button.type -> Event.data.button_type: Illustrative link/PDF button medium, not contact intent.
+interactions[id starts with mock-click-].button.value -> Event.data.button_value: Illustrative example.com resource destinations matching the mock inventory, not real resources.
 
 Mock page inventory
 Product page | Content buttons | Videos
@@ -59,4 +77,4 @@ Report links and publication dates are demo configuration. Static report routes 
 Anonymous activity stays aggregate. Realtime updates, email generation, integrated sending, scraping and enrichment are excluded from this demo.
 The subscriber downloads the CSV containing attendee report URLs and distributes those links through its own CRM. GoDocent does not send those emails in this flow. The current activity CSV has multiple rows per attendee; the client should review that row layout for its CRM.
 Post Event Discovery Reports are attendee-facing recaps. They use observed page names, saves, video plays, share actions and clicked button labels when supplied. Internal lead scores and raw timelines remain on the dashboard.
-The sample contains no button-click records or real page URLs. No button names are invented from the mock page inventory, and no placeholder resource or booking links are presented as real.
+Button names and click activity are explicitly mocked using supported GoDocent fields. Real page URLs remain unavailable; no placeholder resource or booking links are presented as real.

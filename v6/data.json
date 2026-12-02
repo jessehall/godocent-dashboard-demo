@@ -31,6 +31,46 @@
         "field": "interactions[].videoType",
         "databaseField": "Event.data.video_type",
         "reason": "Sample video provider paired with the mock page configuration."
+      },
+      {
+        "field": "interactions[id starts with mock-click-].id",
+        "databaseField": "Event._id",
+        "reason": "Synthetic event join keys beginning mock-click-, not real database IDs."
+      },
+      {
+        "field": "interactions[id starts with mock-click-].occurredAt",
+        "databaseField": "Event.date",
+        "reason": "Illustrative click dates reuse source day precision within the report period; no click time was supplied."
+      },
+      {
+        "field": "interactions[id starts with mock-click-].type",
+        "databaseField": "Event.type",
+        "reason": "Synthetic pin_action activity demonstrating the collected button-click event type."
+      },
+      {
+        "field": "interactions[id starts with mock-click-].pageId",
+        "databaseField": "Event.data.pin",
+        "reason": "Synthetic click-to-page assignments using existing sample pages."
+      },
+      {
+        "field": "interactions[id starts with mock-click-].prospectId",
+        "databaseField": "Event.data.user resolved to User",
+        "reason": "Synthetic click-to-attendee assignments using existing placeholder attendees; null remains aggregate anonymous activity."
+      },
+      {
+        "field": "interactions[id starts with mock-click-].button.title",
+        "databaseField": "Event.data.button_title",
+        "reason": "Illustrative clicked labels matching the mock page inventory, each marked (sample)."
+      },
+      {
+        "field": "interactions[id starts with mock-click-].button.type",
+        "databaseField": "Event.data.button_type",
+        "reason": "Illustrative link/PDF button medium, not contact intent."
+      },
+      {
+        "field": "interactions[id starts with mock-click-].button.value",
+        "databaseField": "Event.data.button_value",
+        "reason": "Illustrative example.com resource destinations matching the mock inventory, not real resources."
       }
     ],
     "excluded": [
@@ -56,14 +96,28 @@
       "These are sample records for the estimate demo, not production Workday activity. Activity fields map to current GoDocent collection.",
       "Names, emails and phone numbers are placeholders. No source contact details are embedded.",
       "Page, prospect and row IDs are local adapter join keys, not exported GoDocent IDs.",
-      "Dates have day precision only. Time of day, timezone, page URLs, video IDs and button records are not supplied.",
       "Anonymous events have no visitor ID. They support aggregate page, action and date counts, not individual histories or unique visitor counts. Anonymous ID tracking is deferred.",
       "Publication and report tokens are demo configuration for fixed report views, not telemetry or production access control.",
-      "Example V6 scores use mock page setup and mock video identity. No new activity rows, event times, contact-intent tags or staff/test flags are invented.",
       "Scoring counts each distinct video once per attendee/page. Until contact buttons are classified, only saved products trigger the direct-ask HIGH rule.",
       "Historical page configuration, staff/test cleanup and user-started video validation still need production decisions.",
-      "All metrics are recomputed from All Interactions; the repeated Attendee Details sheet is not imported."
-    ]
+      "All metrics are recomputed from All Interactions; the repeated Attendee Details sheet is not imported.",
+      "The client-supplied workbook is sample/filler data, not a real Workday export. All base activity remains sample activity; the additional button-click rows are separately synthetic.",
+      "V6 adds 42 synthetic button-click rows to 992 unchanged supported workbook sample rows. Click labels, counts, dates, page assignments and attendee assignments are mock values.",
+      "Dates have day precision only. Synthetic clicks reuse dates from the source sample; no time of day, timezone or page-view records are invented.",
+      "All resource button labels and example.com destinations are mock page setup, not real Workday resources. Mock click types are content link/PDF actions, not contact requests or confirmed downloads.",
+      "The original workbook row counts and exclusions describe the base conversion only. They do not include the separately disclosed synthetic button-click rows.",
+      "Example V6 scores are recomputed from the combined sample activity and mock page setup. They are not validated production scores. No contact-intent tags, staff/test flags or anonymous tracking IDs are added."
+    ],
+    "syntheticActivity": {
+      "type": "pin_action",
+      "idPrefix": "mock-click-",
+      "count": 42,
+      "identifiedCount": 21,
+      "anonymousCount": 21,
+      "baseInteractionCount": 992,
+      "reason": "Jesse authorized additional clearly labeled mock button names and clicks to demonstrate fields GoDocent already collects. No source workbook click records were supplied.",
+      "generator": "dashboard/create-v6-sample-data.mjs"
+    }
   },
   "pages": [
     {
@@ -71,22 +125,22 @@
       "title": "Compensation",
       "buttons": [
         {
-          "title": "Sample resource 1",
+          "title": "View Compensation overview (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-1/1"
         },
         {
-          "title": "Sample resource 2",
+          "title": "Download Compensation guide (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-1/2"
         },
         {
-          "title": "Sample resource 3",
+          "title": "View Compensation details 3 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-1/3"
         },
         {
-          "title": "Sample resource 4",
+          "title": "Download Compensation resource 4 (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-1/4"
         }
@@ -111,27 +165,27 @@
       "title": "Financial Planning",
       "buttons": [
         {
-          "title": "Sample resource 1",
+          "title": "View Financial Planning overview (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-2/1"
         },
         {
-          "title": "Sample resource 2",
+          "title": "Download Financial Planning guide (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-2/2"
         },
         {
-          "title": "Sample resource 3",
+          "title": "View Financial Planning details 3 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-2/3"
         },
         {
-          "title": "Sample resource 4",
+          "title": "Download Financial Planning resource 4 (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-2/4"
         },
         {
-          "title": "Sample resource 5",
+          "title": "View Financial Planning details 5 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-2/5"
         }
@@ -162,32 +216,32 @@
       "title": "Mobile",
       "buttons": [
         {
-          "title": "Sample resource 1",
+          "title": "View Mobile overview (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-3/1"
         },
         {
-          "title": "Sample resource 2",
+          "title": "Download Mobile guide (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-3/2"
         },
         {
-          "title": "Sample resource 3",
+          "title": "View Mobile details 3 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-3/3"
         },
         {
-          "title": "Sample resource 4",
+          "title": "Download Mobile resource 4 (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-3/4"
         },
         {
-          "title": "Sample resource 5",
+          "title": "View Mobile details 5 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-3/5"
         },
         {
-          "title": "Sample resource 6",
+          "title": "Download Mobile resource 6 (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-3/6"
         }
@@ -206,17 +260,17 @@
       "title": "Analytics & Reporting",
       "buttons": [
         {
-          "title": "Sample resource 1",
+          "title": "View Analytics & Reporting overview (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-4/1"
         },
         {
-          "title": "Sample resource 2",
+          "title": "Download Analytics & Reporting guide (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-4/2"
         },
         {
-          "title": "Sample resource 3",
+          "title": "View Analytics & Reporting details 3 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-4/3"
         }
@@ -241,22 +295,22 @@
       "title": "Learning",
       "buttons": [
         {
-          "title": "Sample resource 1",
+          "title": "View Learning overview (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-5/1"
         },
         {
-          "title": "Sample resource 2",
+          "title": "Download Learning guide (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-5/2"
         },
         {
-          "title": "Sample resource 3",
+          "title": "View Learning details 3 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-5/3"
         },
         {
-          "title": "Sample resource 4",
+          "title": "Download Learning resource 4 (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-5/4"
         }
@@ -287,27 +341,27 @@
       "title": "HRM",
       "buttons": [
         {
-          "title": "Sample resource 1",
+          "title": "View HRM overview (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-6/1"
         },
         {
-          "title": "Sample resource 2",
+          "title": "Download HRM guide (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-6/2"
         },
         {
-          "title": "Sample resource 3",
+          "title": "View HRM details 3 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-6/3"
         },
         {
-          "title": "Sample resource 4",
+          "title": "Download HRM resource 4 (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-6/4"
         },
         {
-          "title": "Sample resource 5",
+          "title": "View HRM details 5 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-6/5"
         }
@@ -326,32 +380,32 @@
       "title": "Contract Intelligence",
       "buttons": [
         {
-          "title": "Sample resource 1",
+          "title": "View Contract Intelligence overview (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-7/1"
         },
         {
-          "title": "Sample resource 2",
+          "title": "Download Contract Intelligence guide (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-7/2"
         },
         {
-          "title": "Sample resource 3",
+          "title": "View Contract Intelligence details 3 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-7/3"
         },
         {
-          "title": "Sample resource 4",
+          "title": "Download Contract Intelligence resource 4 (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-7/4"
         },
         {
-          "title": "Sample resource 5",
+          "title": "View Contract Intelligence details 5 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-7/5"
         },
         {
-          "title": "Sample resource 6",
+          "title": "Download Contract Intelligence resource 6 (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-7/6"
         }
@@ -376,17 +430,17 @@
       "title": "Talent Management",
       "buttons": [
         {
-          "title": "Sample resource 1",
+          "title": "View Talent Management overview (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-8/1"
         },
         {
-          "title": "Sample resource 2",
+          "title": "Download Talent Management guide (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-8/2"
         },
         {
-          "title": "Sample resource 3",
+          "title": "View Talent Management details 3 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-8/3"
         }
@@ -417,22 +471,22 @@
       "title": "Recruiting",
       "buttons": [
         {
-          "title": "Sample resource 1",
+          "title": "View Recruiting overview (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-9/1"
         },
         {
-          "title": "Sample resource 2",
+          "title": "Download Recruiting guide (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-9/2"
         },
         {
-          "title": "Sample resource 3",
+          "title": "View Recruiting details 3 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-9/3"
         },
         {
-          "title": "Sample resource 4",
+          "title": "Download Recruiting resource 4 (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-9/4"
         }
@@ -451,27 +505,27 @@
       "title": "Workday Wellness",
       "buttons": [
         {
-          "title": "Sample resource 1",
+          "title": "View Workday Wellness overview (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-10/1"
         },
         {
-          "title": "Sample resource 2",
+          "title": "Download Workday Wellness guide (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-10/2"
         },
         {
-          "title": "Sample resource 3",
+          "title": "View Workday Wellness details 3 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-10/3"
         },
         {
-          "title": "Sample resource 4",
+          "title": "Download Workday Wellness resource 4 (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-10/4"
         },
         {
-          "title": "Sample resource 5",
+          "title": "View Workday Wellness details 5 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-10/5"
         }
@@ -496,32 +550,32 @@
       "title": "Payroll",
       "buttons": [
         {
-          "title": "Sample resource 1",
+          "title": "View Payroll overview (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-11/1"
         },
         {
-          "title": "Sample resource 2",
+          "title": "Download Payroll guide (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-11/2"
         },
         {
-          "title": "Sample resource 3",
+          "title": "View Payroll details 3 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-11/3"
         },
         {
-          "title": "Sample resource 4",
+          "title": "Download Payroll resource 4 (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-11/4"
         },
         {
-          "title": "Sample resource 5",
+          "title": "View Payroll details 5 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-11/5"
         },
         {
-          "title": "Sample resource 6",
+          "title": "Download Payroll resource 6 (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-11/6"
         }
@@ -552,17 +606,17 @@
       "title": "Financial Management",
       "buttons": [
         {
-          "title": "Sample resource 1",
+          "title": "View Financial Management overview (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-12/1"
         },
         {
-          "title": "Sample resource 2",
+          "title": "Download Financial Management guide (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-12/2"
         },
         {
-          "title": "Sample resource 3",
+          "title": "View Financial Management details 3 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-12/3"
         }
@@ -581,22 +635,22 @@
       "title": "Responsible AI",
       "buttons": [
         {
-          "title": "Sample resource 1",
+          "title": "View Responsible AI overview (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-13/1"
         },
         {
-          "title": "Sample resource 2",
+          "title": "Download Responsible AI guide (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-13/2"
         },
         {
-          "title": "Sample resource 3",
+          "title": "View Responsible AI details 3 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-13/3"
         },
         {
-          "title": "Sample resource 4",
+          "title": "Download Responsible AI resource 4 (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-13/4"
         }
@@ -621,27 +675,27 @@
       "title": "Operational Planning",
       "buttons": [
         {
-          "title": "Sample resource 1",
+          "title": "View Operational Planning overview (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-14/1"
         },
         {
-          "title": "Sample resource 2",
+          "title": "Download Operational Planning guide (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-14/2"
         },
         {
-          "title": "Sample resource 3",
+          "title": "View Operational Planning details 3 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-14/3"
         },
         {
-          "title": "Sample resource 4",
+          "title": "Download Operational Planning resource 4 (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-14/4"
         },
         {
-          "title": "Sample resource 5",
+          "title": "View Operational Planning details 5 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-14/5"
         }
@@ -672,32 +726,32 @@
       "title": "Agent System of Record",
       "buttons": [
         {
-          "title": "Sample resource 1",
+          "title": "View Agent System of Record overview (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-15/1"
         },
         {
-          "title": "Sample resource 2",
+          "title": "Download Agent System of Record guide (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-15/2"
         },
         {
-          "title": "Sample resource 3",
+          "title": "View Agent System of Record details 3 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-15/3"
         },
         {
-          "title": "Sample resource 4",
+          "title": "Download Agent System of Record resource 4 (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-15/4"
         },
         {
-          "title": "Sample resource 5",
+          "title": "View Agent System of Record details 5 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-15/5"
         },
         {
-          "title": "Sample resource 6",
+          "title": "Download Agent System of Record resource 6 (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-15/6"
         }
@@ -716,17 +770,17 @@
       "title": "VNDLY",
       "buttons": [
         {
-          "title": "Sample resource 1",
+          "title": "View VNDLY overview (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-16/1"
         },
         {
-          "title": "Sample resource 2",
+          "title": "Download VNDLY guide (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-16/2"
         },
         {
-          "title": "Sample resource 3",
+          "title": "View VNDLY details 3 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-16/3"
         }
@@ -751,22 +805,22 @@
       "title": "Employee Experience",
       "buttons": [
         {
-          "title": "Sample resource 1",
+          "title": "View Employee Experience overview (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-17/1"
         },
         {
-          "title": "Sample resource 2",
+          "title": "Download Employee Experience guide (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-17/2"
         },
         {
-          "title": "Sample resource 3",
+          "title": "View Employee Experience details 3 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-17/3"
         },
         {
-          "title": "Sample resource 4",
+          "title": "Download Employee Experience resource 4 (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-17/4"
         }
@@ -797,27 +851,27 @@
       "title": "Vendor Mgmt System",
       "buttons": [
         {
-          "title": "Sample resource 1",
+          "title": "View Vendor Mgmt System overview (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-18/1"
         },
         {
-          "title": "Sample resource 2",
+          "title": "Download Vendor Mgmt System guide (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-18/2"
         },
         {
-          "title": "Sample resource 3",
+          "title": "View Vendor Mgmt System details 3 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-18/3"
         },
         {
-          "title": "Sample resource 4",
+          "title": "Download Vendor Mgmt System resource 4 (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-18/4"
         },
         {
-          "title": "Sample resource 5",
+          "title": "View Vendor Mgmt System details 5 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-18/5"
         }
@@ -836,32 +890,32 @@
       "title": "Core HCM",
       "buttons": [
         {
-          "title": "Sample resource 1",
+          "title": "View Core HCM overview (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-19/1"
         },
         {
-          "title": "Sample resource 2",
+          "title": "Download Core HCM guide (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-19/2"
         },
         {
-          "title": "Sample resource 3",
+          "title": "View Core HCM details 3 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-19/3"
         },
         {
-          "title": "Sample resource 4",
+          "title": "Download Core HCM resource 4 (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-19/4"
         },
         {
-          "title": "Sample resource 5",
+          "title": "View Core HCM details 5 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-19/5"
         },
         {
-          "title": "Sample resource 6",
+          "title": "Download Core HCM resource 6 (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-19/6"
         }
@@ -886,17 +940,17 @@
       "title": "Workforce Planning",
       "buttons": [
         {
-          "title": "Sample resource 1",
+          "title": "View Workforce Planning overview (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-20/1"
         },
         {
-          "title": "Sample resource 2",
+          "title": "Download Workforce Planning guide (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-20/2"
         },
         {
-          "title": "Sample resource 3",
+          "title": "View Workforce Planning details 3 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-20/3"
         }
@@ -927,22 +981,22 @@
       "title": "Supply Chain Mgmt",
       "buttons": [
         {
-          "title": "Sample resource 1",
+          "title": "View Supply Chain Mgmt overview (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-21/1"
         },
         {
-          "title": "Sample resource 2",
+          "title": "Download Supply Chain Mgmt guide (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-21/2"
         },
         {
-          "title": "Sample resource 3",
+          "title": "View Supply Chain Mgmt details 3 (sample)",
           "type": "link",
           "value": "https://example.com/resources/page-21/3"
         },
         {
-          "title": "Sample resource 4",
+          "title": "Download Supply Chain Mgmt resource 4 (sample)",
           "type": "pdf",
           "value": "https://example.com/resources/page-21/4"
         }
@@ -9377,6 +9431,510 @@
       "type": "pin_share",
       "pageId": "page-13",
       "prospectId": null
+    },
+    {
+      "id": "mock-click-001",
+      "occurredAt": "2025-12-08",
+      "type": "pin_action",
+      "pageId": "page-1",
+      "prospectId": "user-7",
+      "button": {
+        "title": "View Compensation overview (sample)",
+        "type": "link",
+        "value": "https://example.com/resources/page-1/1"
+      }
+    },
+    {
+      "id": "mock-click-002",
+      "occurredAt": "2025-12-07",
+      "type": "pin_action",
+      "pageId": "page-1",
+      "prospectId": null,
+      "button": {
+        "title": "Download Compensation guide (sample)",
+        "type": "pdf",
+        "value": "https://example.com/resources/page-1/2"
+      }
+    },
+    {
+      "id": "mock-click-003",
+      "occurredAt": "2025-12-21",
+      "type": "pin_action",
+      "pageId": "page-2",
+      "prospectId": "user-7",
+      "button": {
+        "title": "View Financial Planning overview (sample)",
+        "type": "link",
+        "value": "https://example.com/resources/page-2/1"
+      }
+    },
+    {
+      "id": "mock-click-004",
+      "occurredAt": "2025-12-13",
+      "type": "pin_action",
+      "pageId": "page-2",
+      "prospectId": null,
+      "button": {
+        "title": "Download Financial Planning guide (sample)",
+        "type": "pdf",
+        "value": "https://example.com/resources/page-2/2"
+      }
+    },
+    {
+      "id": "mock-click-005",
+      "occurredAt": "2025-12-08",
+      "type": "pin_action",
+      "pageId": "page-3",
+      "prospectId": "user-7",
+      "button": {
+        "title": "View Mobile overview (sample)",
+        "type": "link",
+        "value": "https://example.com/resources/page-3/1"
+      }
+    },
+    {
+      "id": "mock-click-006",
+      "occurredAt": "2025-12-19",
+      "type": "pin_action",
+      "pageId": "page-3",
+      "prospectId": null,
+      "button": {
+        "title": "Download Mobile guide (sample)",
+        "type": "pdf",
+        "value": "https://example.com/resources/page-3/2"
+      }
+    },
+    {
+      "id": "mock-click-007",
+      "occurredAt": "2025-12-15",
+      "type": "pin_action",
+      "pageId": "page-4",
+      "prospectId": "user-7",
+      "button": {
+        "title": "View Analytics & Reporting overview (sample)",
+        "type": "link",
+        "value": "https://example.com/resources/page-4/1"
+      }
+    },
+    {
+      "id": "mock-click-008",
+      "occurredAt": "2025-12-12",
+      "type": "pin_action",
+      "pageId": "page-4",
+      "prospectId": null,
+      "button": {
+        "title": "Download Analytics & Reporting guide (sample)",
+        "type": "pdf",
+        "value": "https://example.com/resources/page-4/2"
+      }
+    },
+    {
+      "id": "mock-click-009",
+      "occurredAt": "2025-12-21",
+      "type": "pin_action",
+      "pageId": "page-5",
+      "prospectId": "user-12",
+      "button": {
+        "title": "View Learning overview (sample)",
+        "type": "link",
+        "value": "https://example.com/resources/page-5/1"
+      }
+    },
+    {
+      "id": "mock-click-010",
+      "occurredAt": "2025-12-13",
+      "type": "pin_action",
+      "pageId": "page-5",
+      "prospectId": null,
+      "button": {
+        "title": "Download Learning guide (sample)",
+        "type": "pdf",
+        "value": "https://example.com/resources/page-5/2"
+      }
+    },
+    {
+      "id": "mock-click-011",
+      "occurredAt": "2025-12-03",
+      "type": "pin_action",
+      "pageId": "page-6",
+      "prospectId": "user-12",
+      "button": {
+        "title": "View HRM overview (sample)",
+        "type": "link",
+        "value": "https://example.com/resources/page-6/1"
+      }
+    },
+    {
+      "id": "mock-click-012",
+      "occurredAt": "2025-12-15",
+      "type": "pin_action",
+      "pageId": "page-6",
+      "prospectId": null,
+      "button": {
+        "title": "Download HRM guide (sample)",
+        "type": "pdf",
+        "value": "https://example.com/resources/page-6/2"
+      }
+    },
+    {
+      "id": "mock-click-013",
+      "occurredAt": "2025-12-07",
+      "type": "pin_action",
+      "pageId": "page-7",
+      "prospectId": "user-7",
+      "button": {
+        "title": "View Contract Intelligence overview (sample)",
+        "type": "link",
+        "value": "https://example.com/resources/page-7/1"
+      }
+    },
+    {
+      "id": "mock-click-014",
+      "occurredAt": "2025-12-02",
+      "type": "pin_action",
+      "pageId": "page-7",
+      "prospectId": null,
+      "button": {
+        "title": "Download Contract Intelligence guide (sample)",
+        "type": "pdf",
+        "value": "https://example.com/resources/page-7/2"
+      }
+    },
+    {
+      "id": "mock-click-015",
+      "occurredAt": "2025-12-10",
+      "type": "pin_action",
+      "pageId": "page-8",
+      "prospectId": "user-19",
+      "button": {
+        "title": "View Talent Management overview (sample)",
+        "type": "link",
+        "value": "https://example.com/resources/page-8/1"
+      }
+    },
+    {
+      "id": "mock-click-016",
+      "occurredAt": "2025-12-19",
+      "type": "pin_action",
+      "pageId": "page-8",
+      "prospectId": null,
+      "button": {
+        "title": "Download Talent Management guide (sample)",
+        "type": "pdf",
+        "value": "https://example.com/resources/page-8/2"
+      }
+    },
+    {
+      "id": "mock-click-017",
+      "occurredAt": "2025-12-22",
+      "type": "pin_action",
+      "pageId": "page-9",
+      "prospectId": "user-11",
+      "button": {
+        "title": "View Recruiting overview (sample)",
+        "type": "link",
+        "value": "https://example.com/resources/page-9/1"
+      }
+    },
+    {
+      "id": "mock-click-018",
+      "occurredAt": "2025-12-10",
+      "type": "pin_action",
+      "pageId": "page-9",
+      "prospectId": null,
+      "button": {
+        "title": "Download Recruiting guide (sample)",
+        "type": "pdf",
+        "value": "https://example.com/resources/page-9/2"
+      }
+    },
+    {
+      "id": "mock-click-019",
+      "occurredAt": "2025-12-06",
+      "type": "pin_action",
+      "pageId": "page-10",
+      "prospectId": "user-16",
+      "button": {
+        "title": "View Workday Wellness overview (sample)",
+        "type": "link",
+        "value": "https://example.com/resources/page-10/1"
+      }
+    },
+    {
+      "id": "mock-click-020",
+      "occurredAt": "2025-12-17",
+      "type": "pin_action",
+      "pageId": "page-10",
+      "prospectId": null,
+      "button": {
+        "title": "Download Workday Wellness guide (sample)",
+        "type": "pdf",
+        "value": "https://example.com/resources/page-10/2"
+      }
+    },
+    {
+      "id": "mock-click-021",
+      "occurredAt": "2025-12-16",
+      "type": "pin_action",
+      "pageId": "page-11",
+      "prospectId": "user-11",
+      "button": {
+        "title": "View Payroll overview (sample)",
+        "type": "link",
+        "value": "https://example.com/resources/page-11/1"
+      }
+    },
+    {
+      "id": "mock-click-022",
+      "occurredAt": "2025-12-12",
+      "type": "pin_action",
+      "pageId": "page-11",
+      "prospectId": null,
+      "button": {
+        "title": "Download Payroll guide (sample)",
+        "type": "pdf",
+        "value": "https://example.com/resources/page-11/2"
+      }
+    },
+    {
+      "id": "mock-click-023",
+      "occurredAt": "2025-12-20",
+      "type": "pin_action",
+      "pageId": "page-12",
+      "prospectId": "user-7",
+      "button": {
+        "title": "View Financial Management overview (sample)",
+        "type": "link",
+        "value": "https://example.com/resources/page-12/1"
+      }
+    },
+    {
+      "id": "mock-click-024",
+      "occurredAt": "2025-12-01",
+      "type": "pin_action",
+      "pageId": "page-12",
+      "prospectId": null,
+      "button": {
+        "title": "Download Financial Management guide (sample)",
+        "type": "pdf",
+        "value": "https://example.com/resources/page-12/2"
+      }
+    },
+    {
+      "id": "mock-click-025",
+      "occurredAt": "2025-12-19",
+      "type": "pin_action",
+      "pageId": "page-13",
+      "prospectId": "user-27",
+      "button": {
+        "title": "View Responsible AI overview (sample)",
+        "type": "link",
+        "value": "https://example.com/resources/page-13/1"
+      }
+    },
+    {
+      "id": "mock-click-026",
+      "occurredAt": "2025-12-04",
+      "type": "pin_action",
+      "pageId": "page-13",
+      "prospectId": null,
+      "button": {
+        "title": "Download Responsible AI guide (sample)",
+        "type": "pdf",
+        "value": "https://example.com/resources/page-13/2"
+      }
+    },
+    {
+      "id": "mock-click-027",
+      "occurredAt": "2025-12-13",
+      "type": "pin_action",
+      "pageId": "page-14",
+      "prospectId": "user-44",
+      "button": {
+        "title": "View Operational Planning overview (sample)",
+        "type": "link",
+        "value": "https://example.com/resources/page-14/1"
+      }
+    },
+    {
+      "id": "mock-click-028",
+      "occurredAt": "2025-12-14",
+      "type": "pin_action",
+      "pageId": "page-14",
+      "prospectId": null,
+      "button": {
+        "title": "Download Operational Planning guide (sample)",
+        "type": "pdf",
+        "value": "https://example.com/resources/page-14/2"
+      }
+    },
+    {
+      "id": "mock-click-029",
+      "occurredAt": "2025-12-06",
+      "type": "pin_action",
+      "pageId": "page-15",
+      "prospectId": "user-34",
+      "button": {
+        "title": "View Agent System of Record overview (sample)",
+        "type": "link",
+        "value": "https://example.com/resources/page-15/1"
+      }
+    },
+    {
+      "id": "mock-click-030",
+      "occurredAt": "2025-12-03",
+      "type": "pin_action",
+      "pageId": "page-15",
+      "prospectId": null,
+      "button": {
+        "title": "Download Agent System of Record guide (sample)",
+        "type": "pdf",
+        "value": "https://example.com/resources/page-15/2"
+      }
+    },
+    {
+      "id": "mock-click-031",
+      "occurredAt": "2025-12-03",
+      "type": "pin_action",
+      "pageId": "page-16",
+      "prospectId": "user-7",
+      "button": {
+        "title": "View VNDLY overview (sample)",
+        "type": "link",
+        "value": "https://example.com/resources/page-16/1"
+      }
+    },
+    {
+      "id": "mock-click-032",
+      "occurredAt": "2025-12-16",
+      "type": "pin_action",
+      "pageId": "page-16",
+      "prospectId": null,
+      "button": {
+        "title": "Download VNDLY guide (sample)",
+        "type": "pdf",
+        "value": "https://example.com/resources/page-16/2"
+      }
+    },
+    {
+      "id": "mock-click-033",
+      "occurredAt": "2025-12-16",
+      "type": "pin_action",
+      "pageId": "page-17",
+      "prospectId": "user-32",
+      "button": {
+        "title": "View Employee Experience overview (sample)",
+        "type": "link",
+        "value": "https://example.com/resources/page-17/1"
+      }
+    },
+    {
+      "id": "mock-click-034",
+      "occurredAt": "2025-12-12",
+      "type": "pin_action",
+      "pageId": "page-17",
+      "prospectId": null,
+      "button": {
+        "title": "Download Employee Experience guide (sample)",
+        "type": "pdf",
+        "value": "https://example.com/resources/page-17/2"
+      }
+    },
+    {
+      "id": "mock-click-035",
+      "occurredAt": "2025-12-05",
+      "type": "pin_action",
+      "pageId": "page-18",
+      "prospectId": "user-7",
+      "button": {
+        "title": "View Vendor Mgmt System overview (sample)",
+        "type": "link",
+        "value": "https://example.com/resources/page-18/1"
+      }
+    },
+    {
+      "id": "mock-click-036",
+      "occurredAt": "2025-12-13",
+      "type": "pin_action",
+      "pageId": "page-18",
+      "prospectId": null,
+      "button": {
+        "title": "Download Vendor Mgmt System guide (sample)",
+        "type": "pdf",
+        "value": "https://example.com/resources/page-18/2"
+      }
+    },
+    {
+      "id": "mock-click-037",
+      "occurredAt": "2025-12-09",
+      "type": "pin_action",
+      "pageId": "page-19",
+      "prospectId": "user-7",
+      "button": {
+        "title": "View Core HCM overview (sample)",
+        "type": "link",
+        "value": "https://example.com/resources/page-19/1"
+      }
+    },
+    {
+      "id": "mock-click-038",
+      "occurredAt": "2025-12-04",
+      "type": "pin_action",
+      "pageId": "page-19",
+      "prospectId": null,
+      "button": {
+        "title": "Download Core HCM guide (sample)",
+        "type": "pdf",
+        "value": "https://example.com/resources/page-19/2"
+      }
+    },
+    {
+      "id": "mock-click-039",
+      "occurredAt": "2025-12-05",
+      "type": "pin_action",
+      "pageId": "page-20",
+      "prospectId": "user-43",
+      "button": {
+        "title": "View Workforce Planning overview (sample)",
+        "type": "link",
+        "value": "https://example.com/resources/page-20/1"
+      }
+    },
+    {
+      "id": "mock-click-040",
+      "occurredAt": "2025-12-15",
+      "type": "pin_action",
+      "pageId": "page-20",
+      "prospectId": null,
+      "button": {
+        "title": "Download Workforce Planning guide (sample)",
+        "type": "pdf",
+        "value": "https://example.com/resources/page-20/2"
+      }
+    },
+    {
+      "id": "mock-click-041",
+      "occurredAt": "2025-12-10",
+      "type": "pin_action",
+      "pageId": "page-21",
+      "prospectId": "user-7",
+      "button": {
+        "title": "View Supply Chain Mgmt overview (sample)",
+        "type": "link",
+        "value": "https://example.com/resources/page-21/1"
+      }
+    },
+    {
+      "id": "mock-click-042",
+      "occurredAt": "2025-12-04",
+      "type": "pin_action",
+      "pageId": "page-21",
+      "prospectId": null,
+      "button": {
+        "title": "Download Supply Chain Mgmt guide (sample)",
+        "type": "pdf",
+        "value": "https://example.com/resources/page-21/2"
+      }
     }
   ],
   "publication": {
