@@ -12,7 +12,9 @@ Workbook engagement tiers and totals are not imported. Metrics are recalculated 
 Dates have day precision only. No time of day, timezone, page URL, button-click record or real video identity has been added to the source activity.
 
 Visitor metrics that are unavailable
-Anonymous tracking IDs and individual visitor histories are deferred. Without those IDs, the demo cannot calculate anonymous visitor counts, total visitors, identified/anonymous visitor percentages, average events per anonymous visitor or anonymous engagement scores.
+The current sample JSON does not provide anonymous visitor identities, IP values or reliable anonymous visitor counts. Its unique anonymous visitors, total visitors, visitor split, per-anonymous-visitor averages and individual anonymous scores remain unavailable.
+Anonymous page views can be counted as visits, while shares, video plays and button clicks are actions. Neither is a count of distinct people. Do not add anonymous actions to an identified-person count and label the result total visitors.
+GoDocent already stores IP addresses in backend events. An estimated unique visitor count may be possible from populated database records, but its definition, shared-network limitations and people who visit before logging in still need review. Deferring new anonymous IDs does not mean all visitor estimates are impossible.
 Available anonymous event totals and pages explored are shown. N/A is not zero and does not mean no anonymous activity occurred.
 
 Example scoring and mock page setup
@@ -55,3 +57,6 @@ Implementation boundary
 The dashboard and attendee reports are populated programmatically from JSON. The demo does not use AI at runtime.
 Report links and publication dates are demo configuration. Static report routes are navigation examples, not production publication or access control.
 Anonymous activity stays aggregate. Realtime updates, email generation, integrated sending, scraping and enrichment are excluded from this demo.
+The subscriber downloads the CSV containing attendee report URLs and distributes those links through its own CRM. GoDocent does not send those emails in this flow. The current activity CSV has multiple rows per attendee; the client should review that row layout for its CRM.
+Post Event Discovery Reports are attendee-facing recaps. They use observed page names, saves, video plays, share actions and clicked button labels when supplied. Internal lead scores and raw timelines remain on the dashboard.
+The sample contains no button-click records or real page URLs. No button names are invented from the mock page inventory, and no placeholder resource or booking links are presented as real.
