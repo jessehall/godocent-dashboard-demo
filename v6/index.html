@@ -914,6 +914,79 @@ body{background:var(--v6-ground)}
 @media(max-width:650px){.v6-page-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v6-ranking-note{max-width:125px;font-size:9px}.v6-performance-footer{flex-wrap:wrap}.v6-page-detail-columns{grid-template-columns:1fr;gap:18px}}
 @media(max-width:420px){.v6-performance{padding:12px}.v6-page-grid{grid-template-columns:1fr}.v6-performance-header{align-items:flex-start}.v6-performance-tools{gap:6px}.v6-ranking-note{max-width:95px}.v6-page-card{padding:9px 10px}.v6-page-filter-body{width:210px}.v6-page-metric{grid-template-columns:minmax(0,1fr) 50px 50px}.v6-performance-pagination{margin-left:auto}}
 
+.v6-profiles{margin:24px 0;padding:15px;background:var(--v6-ink,#304358);border-radius:8px;color:white;box-shadow:0 3px 5px #00000029;scroll-margin-top:20px}
+.v6-profile-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:14px}
+#workday-app .v6-profile-heading h2{font-size:15px;line-height:20px;font-weight:700;color:white;margin:0}
+.v6-profile-heading p{font-size:10px;line-height:15px;color:#e0e9f1;margin:0}
+.v6-profile-toolbar{display:grid;grid-template-columns:minmax(180px,1fr) minmax(140px,180px) auto;gap:12px;align-items:end}
+.v6-profile-toolbar label{display:grid;gap:5px;font:600 11px/16px Mulish,sans-serif;color:white;min-width:0}
+.v6-profile-toolbar input,.v6-profile-toolbar select{width:100%;min-width:0;height:36px;font:400 12px/1.3 Mulish,sans-serif;background:white;color:var(--v6-ink,#304358);border:0;border-radius:4px;padding:7px 9px;caret-color:#862aa7}
+.v6-profile-toolbar input::placeholder{color:#546c86;opacity:1}
+.v6-profile-search-field{position:relative;display:block}
+.v6-profile-search-field>svg{position:absolute;left:10px;top:10px;width:16px;height:16px;pointer-events:none;color:#546c86}
+.v6-profile-toolbar .v6-profile-search-field input{padding-left:33px}
+.v6-profiles svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.v6-profile-tiers{display:flex;gap:5px;flex-wrap:wrap;align-items:center;min-height:36px}
+.v6-profile-tiers button{font:700 11px/16px Mulish,sans-serif;border:1px solid #a8c3e0;border-radius:999px;background:transparent;color:white;padding:6px 9px;white-space:nowrap}
+.v6-profile-tiers button:hover:not(:disabled){background:#ffffff18}
+.v6-profile-tiers button[aria-pressed=true]{background:white;color:var(--v6-ink,#304358);border-color:white}
+.v6-profile-tiers button:disabled{opacity:.5;cursor:default}
+.v6-profiles :is(button,input,select,a):focus-visible{outline:2px solid #56dad1;outline-offset:3px}
+.v6-profile-status{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:11px;line-height:16px;margin:14px 0 5px;color:white}
+.v6-profile-clear{border:0;background:transparent;color:white;font-size:11px;line-height:16px;padding:0;text-decoration:underline;text-underline-offset:3px}
+.v6-profile-score-note{font-size:10px;line-height:16px;color:#d9e6f1;margin:0 0 12px}
+.v6-profile-table-wrap{background:white;border-radius:5px;overflow:hidden}
+.v6-profile-table{width:100%;border-collapse:collapse;table-layout:fixed;color:#262626;font:12px/1.45 Mulish,sans-serif}
+.v6-profile-column-name{width:17%}.v6-profile-column-contact{width:23%}.v6-profile-column-pages{width:7%}.v6-profile-column-interactions{width:10%}.v6-profile-column-score{width:11%}.v6-profile-column-activity{width:32%}
+.v6-profile-caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.v6-profile-table th{padding:10px 8px;text-align:left;font-size:10px;line-height:14px;color:var(--v6-ink,#304358);font-weight:800;border-bottom:1px solid #9bb9dd;background:#f4f7fa}
+.v6-profile-table th:nth-child(3),.v6-profile-table th:nth-child(4),.v6-profile-table th:nth-child(5){text-align:center}
+.v6-profile-row>td{padding:12px 8px;border-bottom:1px solid #dce4ec;vertical-align:middle;overflow-wrap:anywhere}
+.v6-profile-row:hover,.v6-profile-expanded{background:#f3f9f9}
+.v6-profile-name{display:flex;gap:8px;align-items:center;min-width:0}
+.v6-profile-avatar{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:50%;background:#862aa7;color:white;font-size:10px;font-weight:800}
+#workday-app .v6-profile-name h3{font-size:12px;line-height:17px;font-weight:800;margin:0;color:var(--v6-ink,#304358);overflow-wrap:anywhere}
+.v6-profile-contact-line{display:flex;gap:5px;align-items:flex-start;min-width:0;font-size:11px;line-height:17px}
+.v6-profile-contact-line+.v6-profile-contact-line{margin-top:3px}
+.v6-profile-contact-line svg{width:12px;height:12px;margin-top:3px;color:#546c86}
+.v6-profile-contact-line a{color:#546c86;text-decoration:none;overflow-wrap:anywhere;min-width:0}
+.v6-profile-contact-line a:hover{color:#862aa7;text-decoration:underline;text-underline-offset:2px}
+.v6-profile-number{text-align:center;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--v6-ink,#304358)}
+.v6-profile-score-cell{text-align:center}
+.v6-profile-score{display:inline-block;border-radius:999px;background:#eef1f5;color:#546c86;padding:3px 7px;font-size:11px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.v6-profile-score[data-tier=high]{background:#f4e9f8;color:#862aa7}.v6-profile-score[data-tier=medium]{background:#e5f5f2;color:#276b66}.v6-profile-score[data-tier=low]{background:#eaf0f7;color:#546c86}
+.v6-profile-tier-label{display:block;font-size:9px;line-height:14px;color:#546c86;margin-top:3px}
+.v6-profile-actions{display:flex;align-items:center;gap:7px}
+.v6-profile-report{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:1;min-width:0;min-height:36px;padding:6px 10px;background:#862aa7;border:0;border-radius:999px;color:white;text-align:left;font:700 10px/13px Mulish,sans-serif}
+.v6-profile-report svg{width:14px;height:14px}
+.v6-profile-report:hover:not(:disabled){background:#a239ba}
+.v6-profile-report:disabled{background:#bd99d0;color:#304358;cursor:default}
+.v6-profile-details-button{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:30px;padding:5px 7px;border:1px solid #a9b5c2;border-radius:999px;background:white;color:#546c86;font:700 10px/14px Mulish,sans-serif}
+.v6-profile-details-button svg{width:11px;height:11px}
+.v6-profile-details-button:hover,.v6-profile-details-button[aria-expanded=true]{background:#edf2f7;color:#304358;border-color:#546c86}
+.v6-profile-details-button[aria-expanded=true] svg{transform:rotate(180deg)}
+.v6-profile-detail-row>td{padding:0 12px 12px;border-bottom:1px solid #dce4ec;background:#f3f9f9}
+.v6-profile-detail-content{padding:14px;background:white;border:1px solid #d9e2eb;border-radius:5px}
+.v6-profile-detail-heading{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:8px}
+.v6-profile-detail-heading h4{font-size:12px;line-height:17px;font-weight:800;margin:0;color:#304358}
+.v6-profile-detail-heading>span{font-size:10px;line-height:16px;color:#546c86}
+.v6-profile-page-list{font-size:11px;line-height:1.7;color:#546c86;margin:0 0 12px;overflow-wrap:anywhere}
+.v6-profiles .workday-disclosure{border-color:#d9e2eb;margin:8px 0}
+.v6-profiles .workday-disclosure summary{font-size:12px;padding:10px;background:#f1f5f8;color:#304358}
+.v6-profiles .workday-disclosure summary>span{font-size:10px;color:#546c86}
+.v6-profiles .workday-history li{padding:9px 10px;font-size:11px;color:#304358}
+.v6-profiles .workday-history time{font-size:10px}
+.v6-profile-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-size:10px;line-height:16px}
+.v6-profile-pagination{display:flex;align-items:center;gap:8px}
+.v6-profile-pagination button{border:1px solid white;border-radius:4px;padding:4px 8px;min-height:27px;color:white;background:transparent;font:600 10px/16px Mulish,sans-serif}
+.v6-profile-pagination button:hover:not(:disabled){background:#ffffff22}
+.v6-profile-pagination button:disabled{opacity:.45;cursor:default}
+.v6-profile-empty td{padding:28px 16px;font-size:13px;color:#546c86;text-align:center}
+.v6-profile-missing{color:#546c86;font-size:11px}
+@media(max-width:1050px){.v6-profile-toolbar{grid-template-columns:minmax(180px,1fr) minmax(140px,180px)}.v6-profile-tiers{grid-column:1/-1}.v6-profile-column-name{width:16%}.v6-profile-column-contact{width:24%}.v6-profile-column-pages{width:6%}.v6-profile-column-interactions{width:10%}.v6-profile-column-score{width:11%}.v6-profile-column-activity{width:33%}}
+@media(max-width:760px){.v6-profile-heading{display:block}.v6-profile-heading p{margin-top:5px}.v6-profile-table,.v6-profile-table tbody,.v6-profile-table tr,.v6-profile-table td{display:block;width:100%}.v6-profile-table colgroup{display:none}.v6-profile-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.v6-profile-table-wrap{background:transparent;border-radius:0;overflow:visible}.v6-profile-row{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));background:white;border-radius:6px;margin-top:12px;padding:14px;gap:12px}.v6-profile-row:first-child{margin-top:0}.v6-profile-row>td{padding:0;border:0;width:auto;min-width:0}.v6-profile-name-cell,.v6-profile-contact,.v6-profile-activity{grid-column:1/-1}.v6-profile-name{gap:10px}.v6-profile-avatar{width:34px;height:34px;font-size:12px}#workday-app .v6-profile-name h3{font-size:14px;line-height:20px}.v6-profile-contact{padding-bottom:12px!important;border-bottom:1px solid #dce4ec!important;display:flex!important;flex-wrap:wrap;gap:5px 14px}.v6-profile-contact-line{font-size:12px;line-height:18px}.v6-profile-contact-line+.v6-profile-contact-line{margin-top:0}.v6-profile-number,.v6-profile-score-cell{text-align:left;font-size:18px}.v6-profile-number::before,.v6-profile-score-cell::before{content:attr(data-label);display:block;font-size:10px;line-height:16px;font-weight:600;color:#546c86;margin-bottom:3px}.v6-profile-score{font-size:12px}.v6-profile-tier-label{display:inline;font-size:10px;margin-left:4px}.v6-profile-actions{padding-top:12px;border-top:1px solid #dce4ec;gap:10px}.v6-profile-report{flex:1;font-size:12px;line-height:16px;padding:8px 12px;min-height:40px}.v6-profile-details-button{font-size:12px;padding:7px 10px;min-height:35px}.v6-profile-details-button svg{width:13px;height:13px}.v6-profile-detail-row>td{margin-top:0;padding:0 0 12px;background:transparent;border:0}.v6-profile-detail-content{padding:12px;border:0;border-radius:0 0 6px 6px}.v6-profile-expanded{border-radius:6px 6px 0 0}.v6-profile-detail-heading{flex-wrap:wrap;gap:3px}.v6-profile-empty{display:block;background:white;border-radius:6px}.v6-profile-footer{flex-wrap:wrap}.v6-profile-pagination{margin-left:auto}}
+@media(max-width:420px){.v6-profiles{padding:12px}.v6-profile-toolbar{grid-template-columns:1fr;gap:10px}.v6-profile-tiers{grid-column:auto;gap:6px}.v6-profile-tiers button{font-size:11px;flex:1;padding-inline:7px}.v6-profile-status{font-size:11px;line-height:17px}.v6-profile-row{padding:12px;gap:11px}.v6-profile-actions{flex-wrap:wrap}.v6-profile-report{flex-basis:190px}.v6-profile-details-button{flex:0 0 auto}.v6-profiles .workday-disclosure summary{flex-wrap:wrap}.v6-profiles .workday-disclosure summary>span{flex-basis:100%;padding-left:16px}}
+
 .attendee-report{max-width:832px;margin:24px auto;background:white;color:var(--v6-ink,#304358);border-radius:12px;overflow:hidden;box-shadow:0 4px 16px #3043581a;font:15px/1.6 Mulish,sans-serif}
 .attendee-report *{box-sizing:border-box}
 .attendee-report :is(h1,h2,h3,h4,p,dl,dd){margin:0}
@@ -980,6 +1053,67 @@ body{background:var(--v6-ground)}
 @media(max-width:600px){.attendee-report{margin:16px auto}.attendee-masthead{padding:18px 20px;gap:16px}.attendee-logo{width:90px;height:52px}.attendee-event strong{font-size:15px}.attendee-event span{font-size:11px}.attendee-report-body{padding:24px 20px;gap:28px}#workday-app .attendee-introduction h1,.attendee-introduction h1{font-size:24px}.attendee-summary-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.attendee-summary-metric{min-height:116px}.attendee-takeaway-grid{grid-template-columns:1fr;gap:16px}.attendee-page-card>summary{padding:14px 12px}.attendee-page-content{padding:14px 12px}.attendee-continuation{padding:20px}.attendee-report-footer{padding:18px 20px}}
 @media(prefers-reduced-motion:reduce){.attendee-page-card>summary>svg{transition:none}}
 @media print{.attendee-report{box-shadow:none;max-width:none;margin:0}.attendee-page-card{break-inside:avoid}.attendee-masthead,.attendee-continuation{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* Shared finishing layer for auxiliary v6 panels and operator report controls. */
+.v6-aggregate-disclosure{background:var(--v6-ink);color:white}
+.v6-aggregate-disclosure>summary{padding:15px;color:white;font-size:15px;line-height:20px}
+.v6-aggregate-disclosure>summary>strong{font-weight:700}
+.v6-aggregate-disclosure>summary>span{color:#d9e6f1;font-size:11px}
+.v6-aggregate-disclosure[open]>summary{border-color:#536b83}
+.v6-anonymous-content{padding:16px}
+.v6-anonymous-intro{font-size:12px;line-height:1.7;color:#e3edf4;max-width:72ch}
+.v6-anonymous-content .workday-anonymous-metrics{gap:12px;margin:16px 0}
+#workday-app .v6-anonymous-content .metric-card{padding:16px;background:white;border-radius:5px;box-shadow:none}
+.v6-anonymous-content .metric-value{font-size:24px;line-height:1.3;color:#2464a5}
+#workday-app .v6-anonymous-content .metric-label{font-size:12px;font-weight:700;color:var(--v6-ink);margin-top:4px}
+.v6-anonymous-action-summary{border-radius:5px;padding:14px 16px;background:white;color:var(--v6-ink)}
+#workday-app .v6-anonymous-action-summary h3{font-size:13px;font-weight:800;margin:0 0 4px}
+.v6-anonymous-action-summary .workday-count-list{margin:0}
+.v6-anonymous-action-summary .workday-count-list>div{font-size:12px;padding:9px 0}
+.v6-anonymous-action-summary .workday-count-list>div:last-child{border:0}
+.v6-anonymous-action-summary .workday-count-list dt{color:var(--v6-ink)}
+.v6-anonymous-action-summary .workday-count-list dd{margin:0}
+#workday-app .v6-anonymous-pages-heading{margin:22px 0 12px;color:white;font-size:13px;font-weight:700}
+.v6-anonymous-page-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:12px}
+.v6-anonymous-page{min-width:0;border-radius:5px;background:white;color:var(--v6-ink);overflow:hidden}
+.v6-anonymous-page>summary{display:flex;align-items:center;gap:10px;padding:13px 14px;list-style:none;cursor:pointer}
+.v6-anonymous-page>summary::-webkit-details-marker{display:none}
+.v6-anonymous-page>summary:hover{background:#f0f6fc}
+.v6-anonymous-page>summary:focus-visible{outline:2px solid #2464a5;outline-offset:-3px}
+.v6-anonymous-page-heading{display:grid;gap:4px;min-width:0;flex:1}
+.v6-anonymous-page-heading strong{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.v6-anonymous-page-heading>span{font-size:11px;color:#2464a5}
+.v6-anonymous-page>summary>svg{width:14px;height:14px;color:#546c86}
+.v6-anonymous-page[open]>summary>svg{transform:rotate(180deg)}
+.v6-anonymous-page[open]>summary{border-bottom:1px solid var(--v6-ground)}
+.v6-anonymous-history{max-height:240px;overflow:auto;overscroll-behavior:contain}
+.v6-anonymous-history li{padding:10px;font-size:11px}
+.v6-anonymous-history time{font-size:10px}
+.v6-anonymous-history li:first-child{border:0}
+.v6-anonymous-empty{font-size:12px}
+#workday-app .v6-export-panel{background:var(--v6-ink);color:white;border-radius:8px;overflow:hidden}
+#workday-app .v6-export-panel .section-header{justify-content:flex-start;gap:9px;padding:15px 16px 0;background:transparent}
+#workday-app .v6-export-panel .section-header h2{font-size:15px;line-height:20px;font-weight:700}
+.v6-export-count{margin-left:auto;color:#d9e6f1;font-size:11px}
+#workday-app .v6-export-panel .section-body{padding:14px 16px 18px}
+.v6-export-panel .workday-subtitle{max-width:74ch;color:#e3edf4;font-size:12px;line-height:1.7;margin:0 0 16px}
+.v6-export-panel .workday-export-actions{gap:10px}
+.v6-export-panel .btn{min-height:38px;font-size:12px;padding:8px 18px}
+.v6-export-panel .btn svg{width:16px;height:16px}
+.v6-export-panel .btn-secondary{color:white;box-shadow:inset 0 0 0 1px #b7c9d8}
+.v6-export-panel .btn-secondary:hover{background:#ffffff18}
+#workday-app .v6-back-button{display:flex;width:max-content;max-width:100%;margin:0 auto 18px;min-height:36px;padding:7px 15px;font-size:12px}
+.v6-back-button svg{height:15px;width:15px}
+.workday-report-sharing{padding:16px;background:var(--v6-ink);color:white;border-radius:8px;margin:0 auto 20px;gap:12px}
+.workday-report-sharing label{color:white;font-size:12px}
+.workday-report-sharing input{border:0;min-height:38px;font-size:12px;padding:9px 11px}
+.workday-report-sharing .btn{min-height:38px;font-size:12px;padding:8px 18px}
+.workday-report-sharing>.workday-subtitle,.workday-report-sharing .workday-copy-status{color:#e3edf4;font-size:11px;line-height:1.7}
+.v6-report-unavailable{max-width:832px;margin:24px auto;padding:32px;border-radius:8px;background:white;box-shadow:0 3px 5px #00000029}
+.v6-report-unavailable .workday-empty{margin:0;padding:0}
+.v6-notes-dialog textarea:focus-visible{outline:2px solid var(--godo-violet);outline-offset:2px}
+@media(max-width:760px){.v6-anonymous-page-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.v6-anonymous-page-grid{grid-template-columns:1fr}.v6-anonymous-content{padding:14px}.v6-anonymous-content .workday-anonymous-metrics{grid-template-columns:1fr 1fr}.v6-anonymous-content .metric-value{font-size:22px}#workday-app .v6-anonymous-content .metric-card{padding:13px 12px}#workday-app .v6-anonymous-content .metric-label{font-size:11px}.v6-export-count{font-size:10px}.v6-export-panel .workday-export-actions{display:grid;grid-template-columns:1fr}.v6-export-panel .workday-export-actions .btn{width:100%}.workday-report-sharing{padding:14px}.workday-report-sharing label{flex-basis:100%}.workday-report-sharing .btn{width:100%}}
 </style></head>
 <body>
   <a class="v6-skip" href="#workday-app">Skip to dashboard</a>
@@ -1898,6 +2032,202 @@ function renderAttendeeReport({ data, person, recap, period, logoSrc }) {
   return report;
 }
 
+// A compact, identified-profile view using the existing analytics projection.
+// This component changes presentation only; it does not infer new identities.
+function createProspectProfiles({ model, state, pages, reportRecords, onGenerateReport, renderDetails }) {
+  const make = (tag, text = '', className = '') => {
+    const element = document.createElement(tag);
+    element.textContent = text; element.className = className;
+    return element;
+  };
+  const action = (text, callback, className = '') => {
+    const element = make('button', text, className);
+    element.type = 'button'; element.addEventListener('click', callback);
+    return element;
+  };
+  const drawIcon = kind => {
+    const paths = {
+      search: ['M20 20l-5-5', 'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0'],
+      mail: ['M3 5h18v14H3z', 'm3 6 9 7 9-7'],
+      phone: ['M7 3H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3l-5-2-2 2a13 13 0 0 1-7-7l2-2z'],
+      file: ['M6 3h8l4 4v14H6z', 'M14 3v5h5M9 12h6m-6 4h6'],
+      chevron: ['m6 9 6 6 6-6']
+    };
+    const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    icon.setAttribute('viewBox', '0 0 24 24'); icon.setAttribute('aria-hidden', 'true');
+    for (const pathData of paths[kind] || paths.file) {
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', pathData); icon.append(path);
+    }
+    return icon;
+  };
+  const pageNames = new Map((pages || []).map(page => [page.id, page.title]));
+  const records = new Map((reportRecords || []).map(report => [report.prospectId, report]));
+  const pageTitle = id => pageNames.get(id) || 'Page unavailable';
+  const hasScore = person => Number.isFinite(person.score);
+  const scoreText = score => Number.isFinite(score) ? Number(score.toFixed(1)).toString() : 'Unavailable';
+  const scoresAvailable = () => model.scoring?.status === 'illustrative';
+  const initials = name => {
+    const sample = /^User\s+(\d+)$/i.exec(name || '');
+    return sample ? 'U' + sample[1] : (name || '').trim().split(/\s+/).filter(Boolean).slice(0, 2)
+      .map(part => Array.from(part)[0].toUpperCase()).join('') || '?';
+  };
+  const compareScores = (a, b) => {
+    if (!hasScore(a) || !hasScore(b)) return b.interactions.length - a.interactions.length;
+    const tiers = { High: 0, Medium: 1, Low: 2 };
+    return (tiers[a.tier] ?? 3) - (tiers[b.tier] ?? 3) || Number(Boolean(b.hasContactAsk)) - Number(Boolean(a.hasContactAsk)) ||
+      (b.rawScore ?? b.score) - (a.rawScore ?? a.score) || a.name.localeCompare(b.name, undefined, { numeric: true });
+  };
+  state.search ??= ''; state.product ??= ''; state.sort ??= 'score'; state.tier ??= 'All'; state.page ??= 0;
+  const pageSize = 6;
+  const panel = make('section', '', 'v6-profiles'); panel.id = 'workday-profiles';
+  panel.setAttribute('aria-labelledby', 'v6-profile-title');
+  const heading = make('div', '', 'v6-profile-heading');
+  const title = make('h2', 'Prospect Profiles'); title.id = 'v6-profile-title';
+  const subtitle = make('p', model.prospects.some(person => person.isPlaceholder)
+    ? 'Identified activity only. Demo contact details are placeholders.' : 'Identified activity only.');
+  heading.append(title, subtitle);
+
+  const toolbar = make('div', '', 'v6-profile-toolbar');
+  const searchLabel = make('label', 'Search profiles', 'v6-profile-search');
+  const searchWrap = make('span', '', 'v6-profile-search-field');
+  const search = make('input'); search.type = 'search'; search.value = state.search;
+  search.placeholder = 'Name, email, phone or product';
+  searchWrap.append(drawIcon('search'), search); searchLabel.append(searchWrap);
+  const sortLabel = make('label', 'Sort by', 'v6-profile-sort');
+  const sort = make('select');
+  for (const [value, text] of [['score', 'Example lead score'], ['activity', 'Recorded events'], ['name', 'Name']]) {
+    const option = make('option', text); option.value = value; sort.append(option);
+  }
+  sort.value = state.sort; sortLabel.append(sort);
+  const tierBar = make('div', '', 'v6-profile-tiers'); tierBar.setAttribute('aria-label', 'Example engagement tiers');
+  const tierButtons = ['All', 'High', 'Medium', 'Low'].map(tier => {
+    const button = action(tier, () => { state.tier = tier; state.page = 0; render(); });
+    button.dataset.tier = tier; tierBar.append(button); return button;
+  });
+  toolbar.append(searchLabel, sortLabel, tierBar);
+  const status = make('div', '', 'v6-profile-status'); status.setAttribute('role', 'status');
+  const note = make('p', '', 'v6-profile-score-note');
+  note.textContent = scoresAvailable()
+    ? 'Example V6 scores use mock page setup. High 70-100 · Medium 40-69 · Low 0-39. Saved pages are the only classified direct asks here.'
+    : 'Scores and engagement tiers need page setup data.';
+
+  const table = make('table', '', 'v6-profile-table');
+  const caption = make('caption', 'Identified profiles and report actions', 'v6-profile-caption');
+  const colgroup = make('colgroup');
+  for (const name of ['name', 'contact', 'pages', 'interactions', 'score', 'activity']) {
+    const col = make('col'); col.className = 'v6-profile-column-' + name; colgroup.append(col);
+  }
+  const thead = make('thead'); const headerRow = make('tr');
+  for (const label of ['Name', 'Contact', 'Pages', 'Interactions', 'Example score', 'Activity']) {
+    const cell = make('th', label); cell.scope = 'col'; headerRow.append(cell);
+  }
+  thead.append(headerRow); const body = make('tbody');
+  table.append(caption, colgroup, thead, body);
+  const tableWrap = make('div', '', 'v6-profile-table-wrap'); tableWrap.append(table);
+  const footer = make('div', '', 'v6-profile-footer');
+  const range = make('span');
+  const pagination = make('nav', '', 'v6-profile-pagination'); pagination.setAttribute('aria-label', 'Profile pages');
+  const previous = action('Previous', () => { state.page--; render(); });
+  const position = make('span');
+  const next = action('Next', () => { state.page++; render(); });
+  pagination.append(previous, position, next); footer.append(range, pagination);
+  panel.append(heading, toolbar, status, note, tableWrap, footer);
+
+  function contactLine(value, kind) {
+    if (typeof value !== 'string' || !value.trim()) return null;
+    const text = value.trim();
+    const item = make('span', '', 'v6-profile-contact-line');
+    item.append(drawIcon(kind));
+    const emailAllowed = kind === 'mail' && /^[^\s@]+@[^\s@]+$/.test(text) && !/[<>\r\n]/.test(text);
+    const phoneValue = kind === 'phone' ? text.replace(/[^+\d]/g, '') : '';
+    if (emailAllowed || (kind === 'phone' && /\d/.test(phoneValue))) {
+      const link = make('a', text); link.href = kind === 'mail' ? 'mailto:' + text : 'tel:' + phoneValue;
+      link.setAttribute('aria-label', (kind === 'mail' ? 'Email: ' : 'Phone: ') + text); item.append(link);
+    } else item.append(make('span', text));
+    return item;
+  }
+  function profileRows(person) {
+    const row = make('tr', '', 'v6-profile-row'); row.dataset.profile = person.id;
+    const name = make('td', '', 'v6-profile-name-cell'); name.dataset.label = 'Name';
+    const identity = make('div', '', 'v6-profile-name');
+    identity.append(make('span', initials(person.name), 'v6-profile-avatar'), make('h3', person.name || 'Unnamed profile'));
+    name.append(identity);
+    const contact = make('td', '', 'v6-profile-contact'); contact.dataset.label = 'Contact';
+    for (const line of [contactLine(person.email, 'mail'), contactLine(person.phone, 'phone')]) if (line) contact.append(line);
+    if (!contact.childNodes.length) contact.append(make('span', 'Not supplied', 'v6-profile-missing'));
+    const pagesCell = make('td', String(person.productIds.length), 'v6-profile-number'); pagesCell.dataset.label = 'Pages';
+    const interactions = make('td', String(person.interactions.length), 'v6-profile-number'); interactions.dataset.label = 'Interactions';
+    const scoreCell = make('td', '', 'v6-profile-score-cell'); scoreCell.dataset.label = 'Example score';
+    const badge = make('span', hasScore(person) ? scoreText(person.score) + '/100' : 'Pending', 'v6-profile-score');
+    if (hasScore(person)) badge.dataset.tier = person.tier.toLowerCase();
+    badge.title = hasScore(person) ? 'Example V6 score from mock page setup. Contact requests are not classified.' : 'Scoring needs page setup data.';
+    scoreCell.append(badge);
+    if (hasScore(person)) scoreCell.append(make('span', person.tier, 'v6-profile-tier-label'));
+    const actions = make('td', '', 'v6-profile-activity'); actions.dataset.label = 'Activity';
+    const actionGroup = make('div', '', 'v6-profile-actions');
+    const reportRecord = records.get(person.id);
+    const generate = action('Generate Post Event Discovery Report', () => {
+      if (reportRecord) onGenerateReport(reportRecord);
+    }, 'v6-profile-report');
+    generate.prepend(drawIcon('file'));
+    generate.disabled = !reportRecord;
+    if (!reportRecord) generate.title = 'No published sample report for this attendee.';
+    const detailId = 'v6-profile-details-' + encodeURIComponent(person.id);
+    const detailRow = make('tr', '', 'v6-profile-detail-row'); detailRow.hidden = true; detailRow.id = detailId;
+    const detailCell = make('td'); detailCell.colSpan = 6;
+    const detailContent = make('div', '', 'v6-profile-detail-content');
+    const detailHeading = make('div', '', 'v6-profile-detail-heading');
+    detailHeading.append(make('h4', 'Product interaction details'), make('span', person.favoriteProductIds.length + ' saved pages'));
+    const pageList = make('p', '', 'v6-profile-page-list');
+    pageList.append(make('strong', 'Pages explored: '), document.createTextNode(person.productIds.map(pageTitle).join(', ')));
+    detailContent.append(detailHeading, pageList, renderDetails(person)); detailCell.append(detailContent); detailRow.append(detailCell);
+    const toggle = action('Details', () => {
+      detailRow.hidden = !detailRow.hidden;
+      toggle.setAttribute('aria-expanded', String(!detailRow.hidden));
+      row.classList.toggle('v6-profile-expanded', !detailRow.hidden);
+    }, 'v6-profile-details-button');
+    toggle.append(drawIcon('chevron'));
+    toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-controls', detailId);
+    actionGroup.append(generate, toggle); actions.append(actionGroup);
+    row.append(name, contact, pagesCell, interactions, scoreCell, actions);
+    return [row, detailRow];
+  }
+  function render() {
+    const needle = state.search.trim().toLowerCase();
+    const eligible = model.prospects.filter(person => (!state.product || person.productIds.includes(state.product)) &&
+      (!needle || [person.name, person.email, person.phone, ...person.productIds.map(pageTitle)].filter(Boolean).join(' ').toLowerCase().includes(needle)));
+    if (!scoresAvailable()) state.tier = 'All';
+    for (const tierButton of tierButtons) {
+      const tier = tierButton.dataset.tier;
+      const count = tier === 'All' ? eligible.length : eligible.filter(person => person.tier === tier).length;
+      tierButton.textContent = tier + (scoresAvailable() || tier === 'All' ? ' (' + count + ')' : '');
+      tierButton.disabled = tier !== 'All' && !scoresAvailable();
+      tierButton.setAttribute('aria-pressed', String(tier === state.tier));
+    }
+    const people = eligible.filter(person => state.tier === 'All' || person.tier === state.tier);
+    people.sort(state.sort === 'name' ? (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }) : state.sort === 'score' ? compareScores :
+      (a, b) => b.interactions.length - a.interactions.length || a.name.localeCompare(b.name, undefined, { numeric: true }));
+    state.page = Math.max(0, Math.min(state.page, Math.ceil(people.length / pageSize) - 1));
+    status.replaceChildren(make('span', 'Showing ' + people.length + ' of ' + model.prospects.length + ' identified leads' +
+      (state.product ? ' · ' + pageTitle(state.product) : '')));
+    if (state.product) status.append(action('Clear product filter', () => { state.product = ''; state.page = 0; render(); }, 'v6-profile-clear'));
+    const start = state.page * pageSize;
+    body.replaceChildren(...people.slice(start, start + pageSize).flatMap(profileRows));
+    if (!people.length) {
+      const row = make('tr', '', 'v6-profile-empty'); const cell = make('td', 'No identified leads match these filters.'); cell.colSpan = 6; row.append(cell); body.append(row);
+    }
+    range.textContent = people.length ? (start + 1) + '-' + Math.min(start + pageSize, people.length) + ' of ' + people.length : '0 profiles';
+    position.textContent = people.length ? 'Page ' + (state.page + 1) + ' of ' + Math.ceil(people.length / pageSize) : 'No results';
+    previous.disabled = state.page === 0;
+    next.disabled = (state.page + 1) * pageSize >= people.length;
+  }
+  search.addEventListener('input', () => { state.search = search.value; state.page = 0; render(); });
+  sort.addEventListener('change', () => { state.sort = sort.value; state.page = 0; render(); });
+  render();
+  return { node: panel, render };
+}
+
 const data = JSON.parse(document.getElementById('export-data').textContent);
 const app = document.getElementById('workday-app');
 const pages = new Map(data.pages.map(page => [page.id, page]));
@@ -1926,7 +2256,9 @@ function icon(name) {
     phone: ['M7 3H4a1 1 0 0 0-1 1 17 17 0 0 0 17 17 1 1 0 0 0 1-1v-3l-5-2-2 2a13 13 0 0 1-7-7l2-2z'],
     file: ['M6 3h8l4 4v14H6z', 'M14 3v5h5M9 12h6m-6 4h6'],
     eye: ['M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z', 'M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z'],
-    star: ['m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z']
+    star: ['m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z'],
+    chevron: ['m6 9 6 6 6-6'],
+    download: ['M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5']
   };
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');
@@ -1949,15 +2281,7 @@ function dateFor(event) {
   return new Date(date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 function pageTitle(id) { return pages.get(id)?.title || 'Page unavailable'; }
-function hasScore(person) { return Number.isFinite(person?.score); }
 function scoreText(score) { return Number.isFinite(score) ? Number(score.toFixed(1)).toString() : 'Unavailable'; }
-function scoresAvailable() { return model.scoring?.status === 'illustrative'; }
-function compareScore(a, b) {
-  if (!hasScore(a) || !hasScore(b)) return b.interactions.length - a.interactions.length;
-  const tiers = { High: 0, Medium: 1, Low: 2 };
-  return (tiers[a.tier] ?? 3) - (tiers[b.tier] ?? 3) || Number(Boolean(b.hasContactAsk)) - Number(Boolean(a.hasContactAsk)) ||
-    (b.rawScore ?? b.score) - (a.rawScore ?? a.score) || a.name.localeCompare(b.name, undefined, { numeric: true });
-}
 function section(title, subtitle = '', className = 'section') {
   const node = el('section', '', className);
   const header = el('div', '', 'section-header');
@@ -1972,15 +2296,6 @@ function metric(value, label, note = '') {
   card.append(el('div', String(value), 'metric-value'), el('div', label, 'metric-label'));
   if (note) card.append(el('p', note, 'workday-metric-note'));
   return card;
-}
-function contact(value, name, protocol, iconName) {
-  if (!value) return null;
-  const item = el('span', '', 'contact-item');
-  const link = el('a', value);
-  link.href = protocol + (protocol === 'tel:' ? value.replace(/[^+\d]/g, '') : value);
-  link.setAttribute('aria-label', name + ': ' + value);
-  item.append(icon(iconName), link);
-  return item;
 }
 function countTypes(events) {
   const counts = new Map();
@@ -2034,11 +2349,6 @@ function productHistory(person) {
   }
   return wrapper;
 }
-function initials(name) {
-  const sampleNumber = /^User (\d+)$/.exec(name || '');
-  return sampleNumber ? 'U' + sampleNumber[1] : (name || '').split(/\s+/).map(part => part[0]).join('').slice(0, 3).toUpperCase();
-}
-
 const availableDates = data.interactions.map(row => row.occurredAt.slice(0, 10)).sort();
 const heading = el('div', '', 'v6-page-heading');
 const manage = el('a', '', 'v6-manage');
@@ -2055,7 +2365,7 @@ manage.append(arrow, el('span', 'Manage'));
 manage.setAttribute('aria-label', 'Open GoDocent management site');
 heading.append(el('h1', 'Dashboard'), manage);
 const toolbar = el('div', '', 'v6-folder-toolbar');
-toolbar.append(el('h2', 'Folder ' + data.event.name, 'v6-folder-title'));
+toolbar.append(el('h2', 'Folder - ' + data.event.name, 'v6-folder-title'));
 const filter = el('form', '', 'v6-date-filter');
 filter.setAttribute('aria-label', 'Dashboard date range');
 const allTimeLabel = el('label', '', 'v6-all-time');
@@ -2212,156 +2522,45 @@ document.addEventListener('keydown', event => {
   }
 });
 
-function rankProducts(products, anonymous = false) {
-  const wrapper = el('div', '', 'product-grid');
-  const ranked = anonymous ? products.filter(p => p.anonymousInteractions.length).sort((a, b) => b.anonymousInteractions.length - a.anonymousInteractions.length) : products;
-  for (const [index, product] of ranked.entries()) {
-    const card = el('div', '', 'workday-product');
-    const title = el('div', '', 'workday-product-title');
-    title.append(el('span', String(index + 1), 'workday-rank'), el('strong', product.title));
-    const total = anonymous ? product.anonymousInteractions.length : product.interactions.length;
-    const note = anonymous ? total + ' anonymous events' : total + ' events · ' + product.identifiedCount + ' identified leads';
-    card.append(title, el('p', note));
-    if (!anonymous) card.append(el('p', product.anonymousInteractions.length + ' anonymous events', 'workday-product-note'));
-    card.append(button(anonymous ? 'View activity' : 'Filter profiles', () => {
-      if (anonymous) {
-        const details = card.querySelector('details');
-        details.open = !details.open;
-      } else {
-        state.product = state.product === product.id ? '' : product.id;
-        state.page = 0;
-        renderProfiles();
-        profileSection.node.scrollIntoView({ block: 'start' });
-      }
-    }, 'workday-text-button'));
-    if (anonymous) {
-      const details = el('details', '', 'workday-product-history');
-      details.append(el('summary', 'Anonymous event details'), history(product.anonymousInteractions));
-      card.append(details);
-    }
-    wrapper.append(card);
-  }
-  if (!ranked.length) wrapper.append(el('p', 'No activity in this date range.', 'workday-empty'));
-  return wrapper;
-}
-
 let profileSection;
-let profilesGrid;
-let profileStatus;
-let profilePages;
-let tierControls = [];
-function profileCard(person) {
-  const card = el('article', '', 'prospect-card');
-  const header = el('div', '', 'prospect-header');
-  const info = el('div', '', 'prospect-info');
-  info.append(el('h3', person.name, 'prospect-name'), el('p', 'Sample contact', 'prospect-title'));
-  const scoreStatus = el('span', hasScore(person) ? scoreText(person.score) + '/100 · ' + person.tier : 'Score pending', 'workday-score-badge');
-  scoreStatus.title = hasScore(person) ? 'Example V6 score using mock page setup. Contact requests are not classified.' : 'V6 lead scoring needs page setup data.';
-  if (hasScore(person)) scoreStatus.dataset.tier = person.tier.toLowerCase();
-  header.append(el('span', initials(person.name), 'prospect-avatar'), info, scoreStatus);
-  const contacts = el('div', '', 'prospect-contact');
-  for (const row of [contact(person.email, 'Email', 'mailto:', 'mail'), contact(person.phone, 'Phone', 'tel:', 'phone')]) if (row) contacts.append(row);
-  const metrics = el('div', '', 'prospect-metrics');
-  for (const [value, label] of [[person.interactions.length, 'Recorded events'], [person.productIds.length, 'Products'], [person.favoriteProductIds.length, 'Saved products']]) {
-    const metric = el('div', '', 'prospect-metric');
-    metric.append(el('span', String(value), 'prospect-metric-value'), el('span', label, 'prospect-metric-label'));
-    metrics.append(metric);
-  }
-  const products = el('p', '', 'workday-profile-products');
-  products.append(el('strong', 'Products explored: '), document.createTextNode(person.productIds.map(pageTitle).join(', ')));
-  const actions = el('div', '', 'prospect-actions');
-  const reportRecord = reportRecords.find(record => record.prospectId === person.id);
-  const report = button('Generate Post Event Discovery Report', () => {
-    if (reportRecord) { state.reportPreview = true; location.hash = 'report/' + encodeURIComponent(reportRecord.token); }
-  }, 'btn btn-primary');
-  report.disabled = !reportRecord;
-  if (!reportRecord) report.title = 'No published sample report for this attendee.';
-  report.prepend(icon('file'));
-  const details = el('div', '', 'prospect-drilldown');
-  details.hidden = true;
-  details.append(el('h4', 'Product interaction details', 'drilldown-title'), productHistory(person));
-  const detailsButton = button('Details', () => {
-    details.hidden = !details.hidden;
-    detailsButton.setAttribute('aria-expanded', String(!details.hidden));
-    card.classList.toggle('expanded', !details.hidden);
-  });
-  detailsButton.setAttribute('aria-expanded', 'false');
-  actions.append(report, detailsButton);
-  card.append(header, contacts, metrics, products, actions, details);
-  return card;
-}
-function renderProfiles() {
-  const needle = state.search.trim().toLowerCase();
-  const eligible = model.prospects.filter(person => (!state.product || person.productIds.includes(state.product)) &&
-    (!needle || [person.name, person.email, person.phone, ...person.productIds.map(pageTitle)].filter(Boolean).join(' ').toLowerCase().includes(needle)));
-  if (!scoresAvailable()) state.tier = 'All';
-  for (const control of tierControls) {
-    const label = control.dataset.tier;
-    const count = label === 'All' ? eligible.length : eligible.filter(person => person.tier === label).length;
-    control.textContent = label + (scoresAvailable() || label === 'All' ? ' (' + count + ')' : '');
-    control.setAttribute('aria-pressed', String(label === state.tier));
-  }
-  const people = eligible.filter(person => state.tier === 'All' || person.tier === state.tier);
-  people.sort(state.sort === 'name' ? (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }) : state.sort === 'score' ? compareScore :
-    (a, b) => b.interactions.length - a.interactions.length || a.name.localeCompare(b.name, undefined, { numeric: true }));
-  state.page = Math.max(0, Math.min(state.page, Math.ceil(people.length / pageSize) - 1));
-  const status = 'Showing ' + people.length + ' of ' + model.prospects.length + ' identified leads' + (state.product ? ' · ' + pageTitle(state.product) : '') +
-    (scoresAvailable() ? '. Example V6 scores use mock page setup.' : '. Scores and tiers are unavailable.');
-  profileStatus.replaceChildren(el('span', status));
-  if (state.product) profileStatus.append(button('Clear product filter', () => { state.product = ''; state.page = 0; renderProfiles(); }, 'workday-text-button'));
-  profilesGrid.replaceChildren(...people.slice(state.page * pageSize, (state.page + 1) * pageSize).map(profileCard));
-  if (!people.length) profilesGrid.append(el('p', 'No identified leads match these filters.', 'workday-empty'));
-  const previous = button('Previous', () => { state.page--; renderProfiles(); }, 'pagination-btn');
-  const next = button('Next', () => { state.page++; renderProfiles(); }, 'pagination-btn');
-  previous.disabled = state.page === 0;
-  next.disabled = (state.page + 1) * pageSize >= people.length;
-  profilePages.replaceChildren(previous, el('span', people.length ? 'Page ' + (state.page + 1) + ' of ' + Math.ceil(people.length / pageSize) : 'No results'), next);
-}
+let profilePanel;
 function buildProfiles() {
-  profileSection = section('Prospect Profiles', 'Identified activity only. Contact details are placeholders.');
-  profileSection.node.id = 'workday-profiles';
-  const filters = el('div', '', 'workday-profile-filters');
-  const searchLabel = el('label', 'Search profiles');
-  const search = el('input'); search.type = 'search'; search.placeholder = 'Name, email, phone or product'; search.value = state.search;
-  search.addEventListener('input', () => { state.search = search.value; state.page = 0; renderProfiles(); });
-  searchLabel.append(search);
-  const sortLabel = el('label', 'Sort by');
-  const sort = el('select');
-  for (const [value, text] of [['score', 'Example lead score'], ['activity', 'Recorded events'], ['name', 'Name']]) {
-    const option = el('option', text); option.value = value; sort.append(option);
-  }
-  sort.value = state.sort;
-  sort.addEventListener('change', () => { state.sort = sort.value; state.page = 0; renderProfiles(); });
-  sortLabel.append(sort);
-  filters.append(searchLabel, sortLabel);
-  const tiers = el('div', '', scoresAvailable() ? 'workday-tier-filters' : 'workday-pending-tiers');
-  tiers.setAttribute('aria-label', scoresAvailable() ? 'Example engagement tiers' : 'Engagement tiers pending scoring data');
-  tierControls = [];
-  for (const label of ['All', 'High', 'Medium', 'Low']) {
-    const control = button(label, () => { state.tier = label; state.page = 0; renderProfiles(); }, 'workday-tier-button');
-    control.dataset.tier = label;
-    control.disabled = label !== 'All' && !scoresAvailable();
-    control.title = scoresAvailable() ? 'Filter by example V6 engagement level.' : 'Pending page setup data for V6 scoring.';
-    tierControls.push(control);
-    tiers.append(control);
-  }
-  tiers.append(el('span', scoresAvailable() ? 'High 70–100 · Medium 40–69 · Low 0–39. Example scores use mock page setup; a saved product is the only direct ask scored here.' :
-    'Lead scoring needs page setup data. These filters show the planned layout.', 'workday-subtitle'));
-  filters.append(tiers);
-  profileStatus = el('div', '', 'workday-profile-status'); profileStatus.setAttribute('role', 'status');
-  profilesGrid = el('div', '', 'prospects-grid');
-  profilePages = el('nav', '', 'workday-pagination'); profilePages.setAttribute('aria-label', 'Profile pages');
-  profileSection.body.append(filters, profileStatus, profilesGrid, profilePages);
-  renderProfiles();
-  return profileSection.node;
+  profilePanel = createProspectProfiles({ model, state, pages: data.pages, reportRecords,
+    onGenerateReport: record => {
+      state.reportPreview = true;
+      location.hash = 'report/' + encodeURIComponent(record.token);
+    }, renderDetails: productHistory });
+  profileSection = { node: profilePanel.node };
+  return profilePanel.node;
 }
+function renderProfiles() { profilePanel.render(); }
 function anonymousActivity() {
-  const anonymous = section('Anonymous Activity', 'Aggregate activity by page, action and date. Anonymous tracking IDs and individual visitor histories are deferred.');
+  const content = el('div', '', 'v6-anonymous-content');
+  content.append(el('p', 'Unidentified actions by page and date. These counts represent activity, not individual visitors.', 'v6-anonymous-intro'));
   const metrics = el('div', '', 'workday-anonymous-metrics');
-  const anonymousPages = model.products.filter(product => product.anonymousInteractions.length);
-  metrics.append(metric(model.summary.anonymousInteractions, 'Anonymous events', 'Recorded actions, not a visitor count'), metric(anonymousPages.length, 'Products explored', 'Pages with anonymous activity'));
-  anonymous.body.append(metrics, el('h3', 'Activity by type'), countList(countTypes(model.anonymousInteractions)), el('h3', 'Product interest', 'workday-subheading'), rankProducts(model.products, true));
-  return anonymous.node;
+  const anonymousPages = model.products.filter(product => product.anonymousInteractions.length)
+    .sort((a, b) => b.anonymousInteractions.length - a.anonymousInteractions.length);
+  metrics.append(metric(model.summary.anonymousInteractions, 'Recorded anonymous actions'), metric(anonymousPages.length, 'Pages with anonymous activity'));
+  const actions = el('div', '', 'v6-anonymous-action-summary');
+  actions.append(el('h3', 'Recorded actions'), countList(countTypes(model.anonymousInteractions)));
+  const pagesHeading = el('h3', 'Activity by page', 'v6-anonymous-pages-heading');
+  const grid = el('div', '', 'v6-anonymous-page-grid');
+  for (const product of anonymousPages) {
+    const card = el('details', '', 'v6-anonymous-page');
+    const summary = el('summary');
+    const title = el('span', '', 'v6-anonymous-page-heading');
+    title.append(el('strong', product.title), el('span', product.anonymousInteractions.length + ' recorded actions'));
+    summary.append(title, icon('chevron'));
+    const activity = history(product.anonymousInteractions);
+    activity.classList.add('v6-anonymous-history');
+    activity.setAttribute('aria-label', product.title + ' anonymous action history');
+    activity.tabIndex = 0;
+    card.append(summary, activity);
+    grid.append(card);
+  }
+  if (!anonymousPages.length) grid.append(el('p', 'No anonymous activity in this date range.', 'v6-anonymous-empty'));
+  content.append(metrics, actions, pagesHeading, grid);
+  return content;
 }
 function download(name, content, type) {
   const url = URL.createObjectURL(new Blob([content], { type }));
@@ -2389,8 +2588,14 @@ function renderDashboard() {
   anonymousTitle.append(el('strong', 'Anonymous activity details'), el('span', model.summary.anonymousInteractions + ' recorded actions'));
   anonymousDetails.append(anonymousTitle, anonymousActivity());
   const exportSection = section('Export Data', 'Download all ' + data.interactions.length + ' included activity rows and each identified attendee’s report link. Use the CSV in your CRM to share reports with attendees. Dashboard filters do not limit this export.');
+  exportSection.node.classList.add('v6-export-panel');
+  const exportHeading = exportSection.node.querySelector('.section-header');
+  exportHeading.prepend(icon('download'));
+  exportHeading.append(el('span', data.interactions.length + ' activity rows', 'v6-export-count'));
   const exports = el('div', '', 'workday-export-actions');
-  exports.append(button('Export activity CSV', exportCsv, 'btn btn-primary'), button('Download source JSON', () => download('workday.json', JSON.stringify(data, null, 2), 'application/json')));
+  const csv = button('Export activity CSV', exportCsv, 'btn btn-primary');
+  csv.prepend(icon('download'));
+  exports.append(csv, button('Download source JSON', () => download('workday.json', JSON.stringify(data, null, 2), 'application/json')));
   exportSection.body.append(exports);
   dashboard.replaceChildren(visitorOverview(top.overview), engagementSummary(top), performance, buildProfiles(), anonymousDetails, exportSection.node);
 }
@@ -2415,10 +2620,14 @@ function renderRoute() {
   const record = reportRecords.find(report => report.token === token);
   const person = record && publicationModel.prospects.find(person => person.id === record.prospectId);
   const back = button('Back to dashboard', () => { state.reportPreview = false; location.hash = ''; });
+  back.classList.add('v6-back-button');
+  back.prepend(arrow.cloneNode(true));
   reportPage.replaceChildren();
   if (state.reportPreview) reportPage.append(back);
   if (!person) {
-    reportPage.append(el('h1', 'Report not found'), el('p', 'This report link is not available. Please check the link in the message you received.', 'workday-empty'));
+    const unavailable = el('section', '', 'v6-report-unavailable');
+    unavailable.append(el('h1', 'Report not found'), el('p', 'This report link is not available. Please check the link in the message you received.', 'workday-empty'));
+    reportPage.append(unavailable);
     return;
   }
   const sharing = el('div', '', 'workday-report-sharing');
