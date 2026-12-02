@@ -1,0 +1,9 @@
+GoDocent demo notes in plain English
+
+This demo uses sample contacts, page setup and activity based on information GoDocent already collects. Totals, charts and lead scores are calculated from that sample data.
+
+Anonymous visitor counts are estimates based on IP addresses. Someone who browses anonymously and later logs in could be counted twice.
+
+The Post Event Discovery Report gives each identified attendee a personal recap of the pages they explored and saved, along with their recorded activity. Clicking Generate Post Event Discovery Report opens that recap. It is filled in from the data, without AI.
+
+Report links are included in the CSV for you to send through your CRM. GoDocent does not send those emails in this flow. We still need to confirm the visitor-counting rules and CSV format.
