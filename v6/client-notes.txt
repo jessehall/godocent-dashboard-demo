@@ -19,12 +19,16 @@ The client-supplied workbook is itself sample data, not real Workday attendance.
 Names, email addresses and phone numbers are placeholders. Local page/person/event IDs are adapter join keys, not original database IDs or anonymous visitor identities.
 Available page buttons and video media are mock configuration. Button labels/types/destinations, content counts, video IDs/providers and their event assignments were not supplied by the workbook. Example resource destinations are placeholders, not real resources.
 Scores, tiers, percentages, rankings and summaries are calculated from these sample/mock inputs. They are illustrative outputs, not independently verified lead qualifications. Discussion questions and report copy are fixed JavaScript templates, not recorded interests or AI-generated conclusions.
-Report tokens, report links, the publication identifier and fixed report period are demo configuration. Page links, contact requests, bookings, company, job title, LinkedIn, watch durations, anonymous visitor IDs and visitor counts have not been invented.
+Report tokens, report links, the publication identifier and fixed report period are demo configuration. Page links, contact requests, bookings, company, job title, LinkedIn, watch durations and anonymous visitor IDs have not been invented. IP-derived visitor estimates are explicitly mocked as described below.
 
-Visitor metrics that are unavailable
-The current sample JSON does not provide anonymous visitor identities, IP values or reliable anonymous visitor counts. Its unique anonymous visitors, total visitors, visitor split, per-anonymous-visitor averages and individual anonymous scores remain unavailable.
+Mock IP estimates and remaining visitor limitations
+All 1034 v6 activity rows have documentation-reserved mock IP addresses. Distinct anonymous-activity IPs: 60. IPs shared with identified activity: 3. These are generated examples, not IP values supplied by the workbook or measured attendees.
+Estimated anonymous visitors count distinct nonempty IPs on anonymous activity in the selected date range and page scope. Repeated use of an IP counts once in that scope. This estimates network sources, not exact people. Shared Wi-Fi may combine people, changing IPs may split a person, and known/anonymous activity can overlap.
+The demo does not subtract identified IPs, link anonymous actions to a person or create anonymous reports/scores. Identified contacts and estimated anonymous IPs are not additive. Total visitors and visitor split remain unavailable. Actions per anonymous IP uses only anonymous actions with a supplied IP; it is not a per-person engagement average.
 Anonymous page-view events can be counted as page views, while shares, video plays and button clicks are actions. Neither is a count of distinct people or sessions. Do not add anonymous actions to an identified-person count and label the result total visitors.
-GoDocent already stores IP addresses in backend events. An estimated unique visitor count may be possible from populated database records, but its definition, shared-network limitations and people who visit before logging in still need review. Deferring new anonymous IDs does not mean all visitor estimates are impossible.
+Chris confirmed that existing backend IP data can support approximate anonymous visitor counts, with these limitations. Client acceptance, eligible event types, date/page scope, missing-IP coverage and treatment of identified/anonymous overlap still need agreement. The current sample has no page-view events, so the estimate is based on activity, not measured page visits.
+Future browser/device tokens would require new code and new visits after deployment. They would not reconstruct historical visitors. No browser ID or device fingerprinting is implemented in this demo.
+Mock IPs are present in the downloadable JSON. The activity CSV keeps its existing columns and does not add IP addresses or an estimated total visitor count.
 Available anonymous event totals and pages explored are shown. N/A is not zero and does not mean no anonymous activity occurred.
 
 Example scoring and mock page setup
@@ -46,6 +50,7 @@ interactions[id starts with mock-click-].prospectId -> Event.data.user resolved 
 interactions[id starts with mock-click-].button.title -> Event.data.button_title: Illustrative clicked labels matching the mock page inventory, each marked (sample).
 interactions[id starts with mock-click-].button.type -> Event.data.button_type: Illustrative link/PDF button medium, not contact intent.
 interactions[id starts with mock-click-].button.value -> Event.data.button_value: Illustrative example.com resource destinations matching the mock inventory, not real resources.
+interactions[].ip -> Event.ip: Documentation-only TEST-NET addresses assigned to all v6 sample events to demonstrate anonymous IP estimates. Repeated and shared IPs are illustrative, not real visitor identifiers or locations.
 
 Mock page inventory
 Product page | Content buttons | Videos
