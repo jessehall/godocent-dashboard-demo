@@ -1,0 +1,57 @@
+GoDocent dashboard v6: demo data notes
+
+Workday is the example client shown in this GoDocent dashboard demo. This is sample activity from the client-supplied workbook, not a production Workday event export. Names, emails and phone numbers are placeholders.
+
+What the demo uses
+Source workbook: GoDocent_200_Attendees_With_Anonymous.xlsx.
+992 supported activity rows, 95 identified people with activity and 21 pages.
+621 identified events and 371 anonymous events. Anonymous events are actions, not a count of people.
+992 of 1378 source activity rows included. 386 unsupported rows excluded.
+The 386 "Image Viewed" rows in this source are excluded because they cannot be mapped to a collected GoDocent event. They have not been converted into page views or swipes.
+Workbook engagement tiers and totals are not imported. Metrics are recalculated from the supported activity rows. Video watch duration, company, job title and LinkedIn are not included.
+Dates have day precision only. No time of day, timezone, page URL, button-click record or real video identity has been added to the source activity.
+
+Visitor metrics that are unavailable
+Anonymous tracking IDs and individual visitor histories are deferred. Without those IDs, the demo cannot calculate anonymous visitor counts, total visitors, identified/anonymous visitor percentages, average events per anonymous visitor or anonymous engagement scores.
+Available anonymous event totals and pages explored are shown. N/A is not zero and does not mean no anonymous activity occurred.
+
+Example scoring and mock page setup
+Example V6 scores are calculated in JavaScript from the sample activity and clearly disclosed mock page buttons, videos and video identity. These mock values use fields already stored by GoDocent, but were not supplied by the Workday workbook. They are not validated production lead scores.
+Distinct videos count once per identified attendee and page. Saved products are the only classified direct asks in this demo. No contact-intent tag or confirmed demo booking is invented.
+Historical page configuration, contact-button classification, staff/test exclusions and user-started video validation still need production decisions. Existing production timestamps should be used for click debounce; this workbook supplies only dates.
+No new activity rows or artificial event times were added.
+
+Mock input fields and existing database fields
+pages[].buttons -> Pin.buttons: Mock available content buttons for the scoring example.
+pages[].media -> Pin.media: Mock available videos for the scoring example.
+interactions[].videoId -> Event.data.video_id: Assign sample video identity to each existing sample play; the workbook has no video IDs.
+interactions[].videoType -> Event.data.video_type: Sample video provider paired with the mock page configuration.
+
+Mock page inventory
+Product page | Content buttons | Videos
+Compensation | 4 | 2
+Financial Planning | 5 | 3
+Mobile | 6 | 1
+Analytics & Reporting | 3 | 2
+Learning | 4 | 3
+HRM | 5 | 1
+Contract Intelligence | 6 | 2
+Talent Management | 3 | 3
+Recruiting | 4 | 1
+Workday Wellness | 5 | 2
+Payroll | 6 | 3
+Financial Management | 3 | 1
+Responsible AI | 4 | 2
+Operational Planning | 5 | 3
+Agent System of Record | 6 | 1
+VNDLY | 3 | 2
+Employee Experience | 4 | 3
+Vendor Mgmt System | 5 | 1
+Core HCM | 6 | 2
+Workforce Planning | 3 | 3
+Supply Chain Mgmt | 4 | 1
+
+Implementation boundary
+The dashboard and attendee reports are populated programmatically from JSON. The demo does not use AI at runtime.
+Report links and publication dates are demo configuration. Static report routes are navigation examples, not production publication or access control.
+Anonymous activity stays aggregate. Realtime updates, email generation, integrated sending, scraping and enrichment are excluded from this demo.
