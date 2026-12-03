@@ -1867,11 +1867,9 @@ function createPagePerformance({ model, sampleClicks = false, ipEstimates = fals
       const heading = node('span', '', 'v6-page-card-heading');
       const name = node('strong', row.title); name.title = row.title;
       heading.append(name, node('span', row.rankPercent + '%', 'v6-page-rank'));
-      const knownButtonCount = model.products.find(page => page.id === row.id).interactions.filter(event => event.type === 'pin_action' && event.prospectId != null).length;
       card.append(heading,
         metricRow('Visitors', row.totalVisitors, row.identifiedVisitors, row.anonymousVisitors, estimatedTotal ? 'Estimated visitors: identified contacts plus distinct mock IPs with anonymous activity on this page. Not deduplicated people.' : ipEstimates ? 'Identified contacts and estimated anonymous visitors from distinct mock IPs with activity. These counts may overlap; total visitors remain unavailable.' : 'Distinct anonymous visitor counts are not provided in this sample. Activity counts are not people.'),
-        metricRow('Interactions', row.totalInteractions, row.identifiedInteractions, row.anonymousInteractions),
-        metricRow('Button clicks', row.buttonClickCount, knownButtonCount, row.buttonClickCount - knownButtonCount, 'Counts only button-click records supplied for this page. Open the card to see button names.'));
+        metricRow('Interactions', row.totalInteractions, row.identifiedInteractions, row.anonymousInteractions));
       return card;
     });
     grid.replaceChildren(...cards);
